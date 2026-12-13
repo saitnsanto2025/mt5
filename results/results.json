@@ -1,0 +1,1652 @@
+[
+  {
+    "timeframe": "1min",
+    "granularity": 60,
+    "results": {
+      "advanced_scalping": {
+        "TotalTrades": 69,
+        "WinningTrades": 53,
+        "LosingTrades": 16,
+        "WinRate": 0.7681159420289855,
+        "TotalProfit": 458.9989255604942,
+        "FinalBalance": 10458.998925560494,
+        "MaxDrawdown": 91.74436739955308,
+        "BestTrade": 49.30827196600881,
+        "WorstTrade": -91.74436739955331,
+        "TradeHistory": [
+          {
+            "EntryIndex": 66,
+            "ExitIndex": 159,
+            "EntryPrice": 2466.315,
+            "ExitPrice": 2458.695,
+            "PnL": -24.717037361407396,
+            "PositionSize": 3.243705690473458,
+            "Timestamp": "2024-10-26T15:20:00Z"
+          },
+          {
+            "EntryIndex": 175,
+            "ExitIndex": 180,
+            "EntryPrice": 2455.8865,
+            "ExitPrice": 2459.575,
+            "PnL": 12.015213243770845,
+            "PositionSize": 3.2574795292860683,
+            "Timestamp": "2024-10-26T15:41:00Z"
+          },
+          {
+            "EntryIndex": 430,
+            "ExitIndex": 433,
+            "EntryPrice": 2482.435,
+            "ExitPrice": 2484.065,
+            "PnL": 5.252906924048744,
+            "PositionSize": 3.222642284692265,
+            "Timestamp": "2024-10-26T19:54:00Z"
+          },
+          {
+            "EntryIndex": 476,
+            "ExitIndex": 534,
+            "EntryPrice": 2494.045,
+            "ExitPrice": 2492.735,
+            "PnL": -4.202009185880583,
+            "PositionSize": 3.207640599908976,
+            "Timestamp": "2024-10-26T21:35:00Z"
+          },
+          {
+            "EntryIndex": 545,
+            "ExitIndex": 565,
+            "EntryPrice": 2486.545,
+            "ExitPrice": 2487.784,
+            "PnL": 3.98625401913103,
+            "PositionSize": 3.217315592518906,
+            "Timestamp": "2024-10-26T22:06:00Z"
+          },
+          {
+            "EntryIndex": 574,
+            "ExitIndex": 610,
+            "EntryPrice": 2485.345,
+            "ExitPrice": 2486.5415,
+            "PnL": 3.851376770629466,
+            "PositionSize": 3.218869010137417,
+            "Timestamp": "2024-10-26T22:51:00Z"
+          },
+          {
+            "EntryIndex": 620,
+            "ExitIndex": 756,
+            "EntryPrice": 2485.245,
+            "ExitPrice": 2472.875,
+            "PnL": -39.81901180768885,
+            "PositionSize": 3.2189985293200647,
+            "Timestamp": "2024-10-27T01:17:00Z"
+          },
+          {
+            "EntryIndex": 759,
+            "ExitIndex": 772,
+            "EntryPrice": 2473.005,
+            "ExitPrice": 2476.325,
+            "PnL": 10.739970198199172,
+            "PositionSize": 3.2349307825903955,
+            "Timestamp": "2024-10-27T01:33:00Z"
+          },
+          {
+            "EntryIndex": 810,
+            "ExitIndex": 876,
+            "EntryPrice": 2478.093,
+            "ExitPrice": 2475.255,
+            "PnL": -9.161883754967226,
+            "PositionSize": 3.2282888495306805,
+            "Timestamp": "2024-10-27T03:17:00Z"
+          },
+          {
+            "EntryIndex": 956,
+            "ExitIndex": 1001,
+            "EntryPrice": 2478.085,
+            "ExitPrice": 2479.865,
+            "PnL": 5.746372703114665,
+            "PositionSize": 3.2282992714131953,
+            "Timestamp": "2024-10-27T05:22:00Z"
+          },
+          {
+            "EntryIndex": 1046,
+            "ExitIndex": 1065,
+            "EntryPrice": 2479.755,
+            "ExitPrice": 2479.135,
+            "PnL": -2.000197600165775,
+            "PositionSize": 3.2261251615582696,
+            "Timestamp": "2024-10-27T06:26:00Z"
+          },
+          {
+            "EntryIndex": 1076,
+            "ExitIndex": 1105,
+            "EntryPrice": 2478.005,
+            "ExitPrice": 2481.055,
+            "PnL": 9.846630656515208,
+            "PositionSize": 3.2284034939397013,
+            "Timestamp": "2024-10-27T07:06:00Z"
+          },
+          {
+            "EntryIndex": 1144,
+            "ExitIndex": 1151,
+            "EntryPrice": 2478.805,
+            "ExitPrice": 2480.235,
+            "PnL": 4.615127047106277,
+            "PositionSize": 3.2273615714023345,
+            "Timestamp": "2024-10-27T07:52:00Z"
+          },
+          {
+            "EntryIndex": 1179,
+            "ExitIndex": 1277,
+            "EntryPrice": 2479.145,
+            "ExitPrice": 2470.805,
+            "PnL": -26.912504109279897,
+            "PositionSize": 3.2269189579471735,
+            "Timestamp": "2024-10-27T09:58:00Z"
+          },
+          {
+            "EntryIndex": 1300,
+            "ExitIndex": 1340,
+            "EntryPrice": 2466.605,
+            "ExitPrice": 2466.765,
+            "PnL": 0.5189318922157563,
+            "PositionSize": 3.2433243263514266,
+            "Timestamp": "2024-10-27T11:01:00Z"
+          },
+          {
+            "EntryIndex": 1346,
+            "ExitIndex": 1358,
+            "EntryPrice": 2465.115,
+            "ExitPrice": 2470.065,
+            "PnL": 16.064159278574003,
+            "PositionSize": 3.245284702742044,
+            "Timestamp": "2024-10-27T11:19:00Z"
+          },
+          {
+            "EntryIndex": 1387,
+            "ExitIndex": 1394,
+            "EntryPrice": 2467.625,
+            "ExitPrice": 2469.295,
+            "PnL": 5.414112760245415,
+            "PositionSize": 3.2419836887695683,
+            "Timestamp": "2024-10-27T11:55:00Z"
+          },
+          {
+            "EntryIndex": 1442,
+            "ExitIndex": 1467,
+            "EntryPrice": 2475.265,
+            "ExitPrice": 2480.955,
+            "PnL": 18.38995016695207,
+            "PositionSize": 3.231977182241106,
+            "Timestamp": "2024-10-27T13:08:00Z"
+          },
+          {
+            "EntryIndex": 1515,
+            "ExitIndex": 1545,
+            "EntryPrice": 2481.975,
+            "ExitPrice": 2491.205,
+            "PnL": 29.750501113024832,
+            "PositionSize": 3.2232395572074513,
+            "Timestamp": "2024-10-27T14:26:00Z"
+          },
+          {
+            "EntryIndex": 1606,
+            "ExitIndex": 1621,
+            "EntryPrice": 2491.155,
+            "ExitPrice": 2498.995,
+            "PnL": 25.177076496644332,
+            "PositionSize": 3.2113617980414957,
+            "Timestamp": "2024-10-27T15:42:00Z"
+          },
+          {
+            "EntryIndex": 1656,
+            "ExitIndex": 1713,
+            "EntryPrice": 2499.245,
+            "ExitPrice": 2501.871,
+            "PnL": 8.405738533037566,
+            "PositionSize": 3.2009666919409416,
+            "Timestamp": "2024-10-27T17:14:00Z"
+          },
+          {
+            "EntryIndex": 1719,
+            "ExitIndex": 1731,
+            "EntryPrice": 2496.305,
+            "ExitPrice": 2502.495,
+            "PnL": 19.83731955830748,
+            "PositionSize": 3.204736600695849,
+            "Timestamp": "2024-10-27T17:32:00Z"
+          },
+          {
+            "EntryIndex": 1751,
+            "ExitIndex": 1847,
+            "EntryPrice": 2497.125,
+            "ExitPrice": 2493.205,
+            "PnL": -12.558442208540027,
+            "PositionSize": 3.2036842368723963,
+            "Timestamp": "2024-10-27T19:28:00Z"
+          },
+          {
+            "EntryIndex": 1930,
+            "ExitIndex": 1958,
+            "EntryPrice": 2491.212,
+            "ExitPrice": 2495.505,
+            "PnL": 13.786060760786723,
+            "PositionSize": 3.211288320704947,
+            "Timestamp": "2024-10-27T21:19:00Z"
+          },
+          {
+            "EntryIndex": 2048,
+            "ExitIndex": 2061,
+            "EntryPrice": 2517.325,
+            "ExitPrice": 2522.285,
+            "PnL": 15.762764045167218,
+            "PositionSize": 3.1779766220094965,
+            "Timestamp": "2024-10-27T23:02:00Z"
+          },
+          {
+            "EntryIndex": 2079,
+            "ExitIndex": 2166,
+            "EntryPrice": 2514.845,
+            "ExitPrice": 2503.755,
+            "PnL": -35.278516170975564,
+            "PositionSize": 3.1811105654622676,
+            "Timestamp": "2024-10-28T00:47:00Z"
+          },
+          {
+            "EntryIndex": 2171,
+            "ExitIndex": 2304,
+            "EntryPrice": 2498.265,
+            "ExitPrice": 2493.555,
+            "PnL": -15.08246723225935,
+            "PositionSize": 3.20222234230557,
+            "Timestamp": "2024-10-28T03:05:00Z"
+          },
+          {
+            "EntryIndex": 2332,
+            "ExitIndex": 2366,
+            "EntryPrice": 2486.5865,
+            "ExitPrice": 2481.1515,
+            "PnL": -17.48581841009721,
+            "PositionSize": 3.21726189698204,
+            "Timestamp": "2024-10-28T04:07:00Z"
+          },
+          {
+            "EntryIndex": 2384,
+            "ExitIndex": 2407,
+            "EntryPrice": 2477.435,
+            "ExitPrice": 2483.995,
+            "PnL": 21.18319955922124,
+            "PositionSize": 3.229146274271557,
+            "Timestamp": "2024-10-28T04:48:00Z"
+          },
+          {
+            "EntryIndex": 2433,
+            "ExitIndex": 2471,
+            "EntryPrice": 2481.715,
+            "ExitPrice": 2486.465,
+            "PnL": 15.311991908821208,
+            "PositionSize": 3.2235772439623593,
+            "Timestamp": "2024-10-28T05:52:00Z"
+          },
+          {
+            "EntryIndex": 2506,
+            "ExitIndex": 2526,
+            "EntryPrice": 2481.425,
+            "ExitPrice": 2489.185,
+            "PnL": 25.017882869721372,
+            "PositionSize": 3.223953978056976,
+            "Timestamp": "2024-10-28T06:47:00Z"
+          },
+          {
+            "EntryIndex": 2582,
+            "ExitIndex": 2610,
+            "EntryPrice": 2515.175,
+            "ExitPrice": 2515.435,
+            "PnL": 0.8269802300031246,
+            "PositionSize": 3.180693192322603,
+            "Timestamp": "2024-10-28T08:11:00Z"
+          },
+          {
+            "EntryIndex": 2638,
+            "ExitIndex": 2648,
+            "EntryPrice": 2510.685,
+            "ExitPrice": 2514.285,
+            "PnL": 11.470973061136357,
+            "PositionSize": 3.1863814058712907,
+            "Timestamp": "2024-10-28T08:49:00Z"
+          },
+          {
+            "EntryIndex": 2661,
+            "ExitIndex": 2666,
+            "EntryPrice": 2511.725,
+            "ExitPrice": 2515.275,
+            "PnL": 11.30697030925009,
+            "PositionSize": 3.185062058943524,
+            "Timestamp": "2024-10-28T09:07:00Z"
+          },
+          {
+            "EntryIndex": 2684,
+            "ExitIndex": 2704,
+            "EntryPrice": 2510.285,
+            "ExitPrice": 2513.015,
+            "PnL": 8.70020734697453,
+            "PositionSize": 3.186889138085887,
+            "Timestamp": "2024-10-28T09:45:00Z"
+          },
+          {
+            "EntryIndex": 2761,
+            "ExitIndex": 2864,
+            "EntryPrice": 2535.8225,
+            "ExitPrice": 2532.511,
+            "PnL": -10.447103454599864,
+            "PositionSize": 3.1547949432580618,
+            "Timestamp": "2024-10-28T12:25:00Z"
+          },
+          {
+            "EntryIndex": 2930,
+            "ExitIndex": 2933,
+            "EntryPrice": 2523.875,
+            "ExitPrice": 2528.125,
+            "PnL": 13.471348620672586,
+            "PositionSize": 3.169729087217079,
+            "Timestamp": "2024-10-28T13:34:00Z"
+          },
+          {
+            "EntryIndex": 2937,
+            "ExitIndex": 2943,
+            "EntryPrice": 2521.115,
+            "ExitPrice": 2526.845,
+            "PnL": 18.182431186201338,
+            "PositionSize": 3.1731991598955114,
+            "Timestamp": "2024-10-28T13:44:00Z"
+          },
+          {
+            "EntryIndex": 2953,
+            "ExitIndex": 3004,
+            "EntryPrice": 2522.315,
+            "ExitPrice": 2524.025,
+            "PnL": 5.423589044191703,
+            "PositionSize": 3.1716894995272447,
+            "Timestamp": "2024-10-28T14:45:00Z"
+          },
+          {
+            "EntryIndex": 3022,
+            "ExitIndex": 3066,
+            "EntryPrice": 2513.675,
+            "ExitPrice": 2508.835,
+            "PnL": -15.403741533810448,
+            "PositionSize": 3.1825912259937987,
+            "Timestamp": "2024-10-28T15:47:00Z"
+          },
+          {
+            "EntryIndex": 3068,
+            "ExitIndex": 3094,
+            "EntryPrice": 2509.005,
+            "ExitPrice": 2512.765,
+            "PnL": 11.988816283745075,
+            "PositionSize": 3.1885149690813375,
+            "Timestamp": "2024-10-28T16:15:00Z"
+          },
+          {
+            "EntryIndex": 3117,
+            "ExitIndex": 3125,
+            "EntryPrice": 2500.7345,
+            "ExitPrice": 2511.743,
+            "PnL": 35.21685328850358,
+            "PositionSize": 3.1990601161378804,
+            "Timestamp": "2024-10-28T16:46:00Z"
+          },
+          {
+            "EntryIndex": 3144,
+            "ExitIndex": 3170,
+            "EntryPrice": 2496.595,
+            "ExitPrice": 2505.005,
+            "PnL": 26.94870413503313,
+            "PositionSize": 3.204364344236877,
+            "Timestamp": "2024-10-28T17:31:00Z"
+          },
+          {
+            "EntryIndex": 3189,
+            "ExitIndex": 3219,
+            "EntryPrice": 2500.005,
+            "ExitPrice": 2506.695,
+            "PnL": 21.40795718408572,
+            "PositionSize": 3.199993600012787,
+            "Timestamp": "2024-10-28T18:20:00Z"
+          },
+          {
+            "EntryIndex": 3222,
+            "ExitIndex": 3240,
+            "EntryPrice": 2496.445,
+            "ExitPrice": 2496.605,
+            "PnL": 0.5127291007808459,
+            "PositionSize": 3.204556879883201,
+            "Timestamp": "2024-10-28T18:41:00Z"
+          },
+          {
+            "EntryIndex": 3241,
+            "ExitIndex": 3262,
+            "EntryPrice": 2495.4725,
+            "ExitPrice": 2510.515,
+            "PnL": 48.2233324550761,
+            "PositionSize": 3.205805714148316,
+            "Timestamp": "2024-10-28T19:03:00Z"
+          },
+          {
+            "EntryIndex": 3292,
+            "ExitIndex": 3345,
+            "EntryPrice": 2499.295,
+            "ExitPrice": 2509.805,
+            "PnL": 33.641486899305065,
+            "PositionSize": 3.2009026545486035,
+            "Timestamp": "2024-10-28T20:26:00Z"
+          },
+          {
+            "EntryIndex": 3485,
+            "ExitIndex": 3501,
+            "EntryPrice": 2567.845,
+            "ExitPrice": 2571.405,
+            "PnL": 11.091012113271374,
+            "PositionSize": 3.115452840806215,
+            "Timestamp": "2024-10-28T23:02:00Z"
+          },
+          {
+            "EntryIndex": 3527,
+            "ExitIndex": 3586,
+            "EntryPrice": 2562.719,
+            "ExitPrice": 2567.555,
+            "PnL": 15.096465902035318,
+            "PositionSize": 3.1216844297014035,
+            "Timestamp": "2024-10-29T00:27:00Z"
+          },
+          {
+            "EntryIndex": 3629,
+            "ExitIndex": 3641,
+            "EntryPrice": 2578.265,
+            "ExitPrice": 2584.905,
+            "PnL": 20.603002406658124,
+            "PositionSize": 3.1028618082314923,
+            "Timestamp": "2024-10-29T01:22:00Z"
+          },
+          {
+            "EntryIndex": 3674,
+            "ExitIndex": 3687,
+            "EntryPrice": 2587.075,
+            "ExitPrice": 2592.045,
+            "PnL": 15.368707903714416,
+            "PositionSize": 3.092295352859885,
+            "Timestamp": "2024-10-29T02:08:00Z"
+          },
+          {
+            "EntryIndex": 3776,
+            "ExitIndex": 3800,
+            "EntryPrice": 2611.395,
+            "ExitPrice": 2610.255,
+            "PnL": -3.4923862533239913,
+            "PositionSize": 3.06349671344244,
+            "Timestamp": "2024-10-29T04:01:00Z"
+          },
+          {
+            "EntryIndex": 3878,
+            "ExitIndex": 3895,
+            "EntryPrice": 2616.587,
+            "ExitPrice": 2618.505,
+            "PnL": 5.864127582993063,
+            "PositionSize": 3.0574179264821146,
+            "Timestamp": "2024-10-29T05:36:00Z"
+          },
+          {
+            "EntryIndex": 3899,
+            "ExitIndex": 3905,
+            "EntryPrice": 2619.315,
+            "ExitPrice": 2622.705,
+            "PnL": 10.353852056739612,
+            "PositionSize": 3.0542336450560477,
+            "Timestamp": "2024-10-29T05:46:00Z"
+          },
+          {
+            "EntryIndex": 3944,
+            "ExitIndex": 3967,
+            "EntryPrice": 2618.115,
+            "ExitPrice": 2622.405,
+            "PnL": 13.10866787746279,
+            "PositionSize": 3.055633537869816,
+            "Timestamp": "2024-10-29T06:48:00Z"
+          },
+          {
+            "EntryIndex": 3990,
+            "ExitIndex": 4050,
+            "EntryPrice": 2611.795,
+            "ExitPrice": 2616.685,
+            "PnL": 14.978204644698081,
+            "PositionSize": 3.063027534703164,
+            "Timestamp": "2024-10-29T08:11:00Z"
+          },
+          {
+            "EntryIndex": 4120,
+            "ExitIndex": 4126,
+            "EntryPrice": 2620.145,
+            "ExitPrice": 2625.285,
+            "PnL": 15.693787939216701,
+            "PositionSize": 3.0532661360344533,
+            "Timestamp": "2024-10-29T09:27:00Z"
+          },
+          {
+            "EntryIndex": 4150,
+            "ExitIndex": 4182,
+            "EntryPrice": 2622.295,
+            "ExitPrice": 2624.695,
+            "PnL": 7.321830686479147,
+            "PositionSize": 3.050762786032862,
+            "Timestamp": "2024-10-29T10:23:00Z"
+          },
+          {
+            "EntryIndex": 4244,
+            "ExitIndex": 4261,
+            "EntryPrice": 2627.825,
+            "ExitPrice": 2632.265,
+            "PnL": 13.5168818319335,
+            "PositionSize": 3.0443427549399398,
+            "Timestamp": "2024-10-29T11:42:00Z"
+          },
+          {
+            "EntryIndex": 4289,
+            "ExitIndex": 4317,
+            "EntryPrice": 2626.075,
+            "ExitPrice": 2624.005,
+            "PnL": -6.305988975942319,
+            "PositionSize": 3.046371485962901,
+            "Timestamp": "2024-10-29T12:38:00Z"
+          },
+          {
+            "EntryIndex": 4325,
+            "ExitIndex": 4358,
+            "EntryPrice": 2623.265,
+            "ExitPrice": 2620.215,
+            "PnL": -9.30138586837315,
+            "PositionSize": 3.049634710942289,
+            "Timestamp": "2024-10-29T13:19:00Z"
+          },
+          {
+            "EntryIndex": 4370,
+            "ExitIndex": 4378,
+            "EntryPrice": 2613.085,
+            "ExitPrice": 2624.155,
+            "PnL": 33.890975609289896,
+            "PositionSize": 3.061515411859927,
+            "Timestamp": "2024-10-29T13:39:00Z"
+          },
+          {
+            "EntryIndex": 4389,
+            "ExitIndex": 4393,
+            "EntryPrice": 2626.174,
+            "ExitPrice": 2630.194,
+            "PnL": 12.24595171530902,
+            "PositionSize": 3.046256645599273,
+            "Timestamp": "2024-10-29T13:54:00Z"
+          },
+          {
+            "EntryIndex": 4494,
+            "ExitIndex": 4501,
+            "EntryPrice": 2624.225,
+            "ExitPrice": 2640.3995,
+            "PnL": 49.30827196600881,
+            "PositionSize": 3.048519086587441,
+            "Timestamp": "2024-10-29T15:42:00Z"
+          },
+          {
+            "EntryIndex": 4625,
+            "ExitIndex": 4680,
+            "EntryPrice": 2661.645,
+            "ExitPrice": 2661.985,
+            "PnL": 1.021924411407669,
+            "PositionSize": 3.0056600335506816,
+            "Timestamp": "2024-10-29T18:41:00Z"
+          },
+          {
+            "EntryIndex": 4685,
+            "ExitIndex": 4690,
+            "EntryPrice": 2659.455,
+            "ExitPrice": 2661.405,
+            "PnL": 5.865863494589042,
+            "PositionSize": 3.008135125429857,
+            "Timestamp": "2024-10-29T18:51:00Z"
+          },
+          {
+            "EntryIndex": 4719,
+            "ExitIndex": 4808,
+            "EntryPrice": 2653.5035,
+            "ExitPrice": 2623.073,
+            "PnL": -91.74436739955331,
+            "PositionSize": 3.0148820229557023,
+            "Timestamp": "2024-10-29T20:49:00Z"
+          },
+          {
+            "EntryIndex": 4850,
+            "ExitIndex": 4872,
+            "EntryPrice": 2621.225,
+            "ExitPrice": 2622.845,
+            "PnL": 4.944253164073709,
+            "PositionSize": 3.0520081259716307,
+            "Timestamp": "2024-10-29T21:53:00Z"
+          },
+          {
+            "EntryIndex": 4956,
+            "ExitIndex": 4981,
+            "EntryPrice": 2632.685,
+            "ExitPrice": 2637.5035,
+            "PnL": 14.642085931282693,
+            "PositionSize": 3.038722824796747,
+            "Timestamp": "2024-10-29T23:42:00Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "timeframe": "5min",
+    "granularity": 300,
+    "results": {
+      "advanced_scalping": {
+        "TotalTrades": 70,
+        "WinningTrades": 44,
+        "LosingTrades": 26,
+        "WinRate": 0.6285714285714286,
+        "TotalProfit": 470.70278610243076,
+        "FinalBalance": 10470.70278610243,
+        "MaxDrawdown": 518.595365667723,
+        "BestTrade": 190.17266011243098,
+        "WorstTrade": -168.08394833408275,
+        "TradeHistory": [
+          {
+            "EntryIndex": 52,
+            "ExitIndex": 66,
+            "EntryPrice": 2470.485,
+            "ExitPrice": 2469.285,
+            "PnL": -3.8858766598470145,
+            "PositionSize": 3.238230549871776,
+            "Timestamp": "2024-10-12T20:55:00Z"
+          },
+          {
+            "EntryIndex": 108,
+            "ExitIndex": 177,
+            "EntryPrice": 2482.015,
+            "ExitPrice": 2467.705,
+            "PnL": -46.12381472311792,
+            "PositionSize": 3.223187611678413,
+            "Timestamp": "2024-10-13T06:10:00Z"
+          },
+          {
+            "EntryIndex": 181,
+            "ExitIndex": 202,
+            "EntryPrice": 2465.305,
+            "ExitPrice": 2468.525,
+            "PnL": 10.44901137993155,
+            "PositionSize": 3.2450345900405972,
+            "Timestamp": "2024-10-13T08:15:00Z"
+          },
+          {
+            "EntryIndex": 235,
+            "ExitIndex": 337,
+            "EntryPrice": 2463.015,
+            "ExitPrice": 2454.085,
+            "PnL": -29.005101471163922,
+            "PositionSize": 3.2480516765021785,
+            "Timestamp": "2024-10-13T19:30:00Z"
+          },
+          {
+            "EntryIndex": 394,
+            "ExitIndex": 430,
+            "EntryPrice": 2455.425,
+            "ExitPrice": 2462.195,
+            "PnL": 22.05728132604317,
+            "PositionSize": 3.2580917763727073,
+            "Timestamp": "2024-10-14T03:15:00Z"
+          },
+          {
+            "EntryIndex": 478,
+            "ExitIndex": 483,
+            "EntryPrice": 2517.285,
+            "ExitPrice": 2526.525,
+            "PnL": 29.36497059331864,
+            "PositionSize": 3.1780271204889488,
+            "Timestamp": "2024-10-14T07:40:00Z"
+          },
+          {
+            "EntryIndex": 601,
+            "ExitIndex": 603,
+            "EntryPrice": 2625.335,
+            "ExitPrice": 2631.585,
+            "PnL": 19.045188518798586,
+            "PositionSize": 3.047230163007774,
+            "Timestamp": "2024-10-14T17:40:00Z"
+          },
+          {
+            "EntryIndex": 647,
+            "ExitIndex": 660,
+            "EntryPrice": 2616.245,
+            "ExitPrice": 2630.325,
+            "PnL": 43.05407177080137,
+            "PositionSize": 3.057817597358068,
+            "Timestamp": "2024-10-14T22:25:00Z"
+          },
+          {
+            "EntryIndex": 686,
+            "ExitIndex": 764,
+            "EntryPrice": 2617.815,
+            "ExitPrice": 2616.415,
+            "PnL": -4.278377196249791,
+            "PositionSize": 3.055983711606795,
+            "Timestamp": "2024-10-15T07:05:00Z"
+          },
+          {
+            "EntryIndex": 812,
+            "ExitIndex": 840,
+            "EntryPrice": 2607.005,
+            "ExitPrice": 2601.289,
+            "PnL": -17.54043432981505,
+            "PositionSize": 3.0686554110943622,
+            "Timestamp": "2024-10-15T13:25:00Z"
+          },
+          {
+            "EntryIndex": 860,
+            "ExitIndex": 899,
+            "EntryPrice": 2541.2065,
+            "ExitPrice": 2601.615,
+            "PnL": 190.17266011243098,
+            "PositionSize": 3.1481109465130066,
+            "Timestamp": "2024-10-15T18:20:00Z"
+          },
+          {
+            "EntryIndex": 923,
+            "ExitIndex": 947,
+            "EntryPrice": 2577.635,
+            "ExitPrice": 2596.945,
+            "PnL": 59.930905655765464,
+            "PositionSize": 3.1036201789624873,
+            "Timestamp": "2024-10-15T22:20:00Z"
+          },
+          {
+            "EntryIndex": 1020,
+            "ExitIndex": 1035,
+            "EntryPrice": 2611.585,
+            "ExitPrice": 2622.095,
+            "PnL": 32.19500801237473,
+            "PositionSize": 3.0632738356208806,
+            "Timestamp": "2024-10-16T05:40:00Z"
+          },
+          {
+            "EntryIndex": 1044,
+            "ExitIndex": 1071,
+            "EntryPrice": 2605.595,
+            "ExitPrice": 2614.775,
+            "PnL": 28.18550081651312,
+            "PositionSize": 3.0703159930841206,
+            "Timestamp": "2024-10-16T08:40:00Z"
+          },
+          {
+            "EntryIndex": 1130,
+            "ExitIndex": 1192,
+            "EntryPrice": 2608.155,
+            "ExitPrice": 2619.345,
+            "PnL": 34.323113465264605,
+            "PositionSize": 3.067302365081844,
+            "Timestamp": "2024-10-16T18:45:00Z"
+          },
+          {
+            "EntryIndex": 1194,
+            "ExitIndex": 1213,
+            "EntryPrice": 2616.895,
+            "ExitPrice": 2624.115,
+            "PnL": 22.07195932584147,
+            "PositionSize": 3.057058078371479,
+            "Timestamp": "2024-10-16T20:30:00Z"
+          },
+          {
+            "EntryIndex": 1227,
+            "ExitIndex": 1237,
+            "EntryPrice": 2611.995,
+            "ExitPrice": 2622.345,
+            "PnL": 31.69990754193576,
+            "PositionSize": 3.0627929992208736,
+            "Timestamp": "2024-10-16T22:30:00Z"
+          },
+          {
+            "EntryIndex": 1250,
+            "ExitIndex": 1261,
+            "EntryPrice": 2611.235,
+            "ExitPrice": 2622.565,
+            "PnL": 34.71154453735487,
+            "PositionSize": 3.063684425185798,
+            "Timestamp": "2024-10-17T00:30:00Z"
+          },
+          {
+            "EntryIndex": 1293,
+            "ExitIndex": 1301,
+            "EntryPrice": 2632.205,
+            "ExitPrice": 2640.575,
+            "PnL": 25.438748121821277,
+            "PositionSize": 3.0392769560121398,
+            "Timestamp": "2024-10-17T03:50:00Z"
+          },
+          {
+            "EntryIndex": 1321,
+            "ExitIndex": 1420,
+            "EntryPrice": 2635.225,
+            "ExitPrice": 2613.275,
+            "PnL": -66.63567627052686,
+            "PositionSize": 3.035793907541112,
+            "Timestamp": "2024-10-17T13:45:00Z"
+          },
+          {
+            "EntryIndex": 1423,
+            "ExitIndex": 1440,
+            "EntryPrice": 2593.055,
+            "ExitPrice": 2611.255,
+            "PnL": 56.149985249060265,
+            "PositionSize": 3.0851640246735945,
+            "Timestamp": "2024-10-17T15:25:00Z"
+          },
+          {
+            "EntryIndex": 1472,
+            "ExitIndex": 1500,
+            "EntryPrice": 2587.845,
+            "ExitPrice": 2605.835,
+            "PnL": 55.61384085986642,
+            "PositionSize": 3.091375256246008,
+            "Timestamp": "2024-10-17T20:25:00Z"
+          },
+          {
+            "EntryIndex": 1549,
+            "ExitIndex": 1560,
+            "EntryPrice": 2599.205,
+            "ExitPrice": 2619.049,
+            "PnL": 61.07713704767474,
+            "PositionSize": 3.07786419308983,
+            "Timestamp": "2024-10-18T01:25:00Z"
+          },
+          {
+            "EntryIndex": 1582,
+            "ExitIndex": 1613,
+            "EntryPrice": 2620.006,
+            "ExitPrice": 2625.785,
+            "PnL": 17.645761116577503,
+            "PositionSize": 3.053428121920317,
+            "Timestamp": "2024-10-18T05:50:00Z"
+          },
+          {
+            "EntryIndex": 1627,
+            "ExitIndex": 1632,
+            "EntryPrice": 2630.705,
+            "ExitPrice": 2633.485,
+            "PnL": 8.454007575916606,
+            "PositionSize": 3.0410099193942437,
+            "Timestamp": "2024-10-18T07:25:00Z"
+          },
+          {
+            "EntryIndex": 1656,
+            "ExitIndex": 1677,
+            "EntryPrice": 2628.325,
+            "ExitPrice": 2631.285,
+            "PnL": 9.009540296576844,
+            "PositionSize": 3.043763613708356,
+            "Timestamp": "2024-10-18T11:10:00Z"
+          },
+          {
+            "EntryIndex": 1686,
+            "ExitIndex": 1707,
+            "EntryPrice": 2621.445,
+            "ExitPrice": 2628.135,
+            "PnL": 20.416220824774335,
+            "PositionSize": 3.0517519917450175,
+            "Timestamp": "2024-10-18T13:40:00Z"
+          },
+          {
+            "EntryIndex": 1794,
+            "ExitIndex": 1832,
+            "EntryPrice": 2642.615,
+            "ExitPrice": 2638.745,
+            "PnL": -11.715668003094985,
+            "PositionSize": 3.027304393564681,
+            "Timestamp": "2024-10-19T00:05:00Z"
+          },
+          {
+            "EntryIndex": 1839,
+            "ExitIndex": 1845,
+            "EntryPrice": 2635.375,
+            "ExitPrice": 2644.765,
+            "PnL": 28.50448228430427,
+            "PositionSize": 3.035621116539367,
+            "Timestamp": "2024-10-19T01:10:00Z"
+          },
+          {
+            "EntryIndex": 1916,
+            "ExitIndex": 1936,
+            "EntryPrice": 2641.105,
+            "ExitPrice": 2644.995,
+            "PnL": 11.782946910478302,
+            "PositionSize": 3.0290351954958066,
+            "Timestamp": "2024-10-19T08:45:00Z"
+          },
+          {
+            "EntryIndex": 1948,
+            "ExitIndex": 1949,
+            "EntryPrice": 2645.765,
+            "ExitPrice": 2644.165,
+            "PnL": -4.837920223451197,
+            "PositionSize": 3.0237001396571697,
+            "Timestamp": "2024-10-19T09:50:00Z"
+          },
+          {
+            "EntryIndex": 1955,
+            "ExitIndex": 2004,
+            "EntryPrice": 2642.2015,
+            "ExitPrice": 2643.615,
+            "PnL": 4.2797644312885375,
+            "PositionSize": 3.0277781615065957,
+            "Timestamp": "2024-10-19T14:25:00Z"
+          },
+          {
+            "EntryIndex": 2034,
+            "ExitIndex": 2067,
+            "EntryPrice": 2636.525,
+            "ExitPrice": 2642.305,
+            "PnL": 17.53823688377628,
+            "PositionSize": 3.034297038715753,
+            "Timestamp": "2024-10-19T19:40:00Z"
+          },
+          {
+            "EntryIndex": 2124,
+            "ExitIndex": 2147,
+            "EntryPrice": 2646.325,
+            "ExitPrice": 2640.025,
+            "PnL": -19.045279774781008,
+            "PositionSize": 3.0230602817114023,
+            "Timestamp": "2024-10-20T02:20:00Z"
+          },
+          {
+            "EntryIndex": 2152,
+            "ExitIndex": 2171,
+            "EntryPrice": 2638.285,
+            "ExitPrice": 2642.615,
+            "PnL": 13.129741479786857,
+            "PositionSize": 3.032272859073228,
+            "Timestamp": "2024-10-20T04:20:00Z"
+          },
+          {
+            "EntryIndex": 2270,
+            "ExitIndex": 2285,
+            "EntryPrice": 2652.075,
+            "ExitPrice": 2658.115,
+            "PnL": 18.219695898494372,
+            "PositionSize": 3.0165059434593515,
+            "Timestamp": "2024-10-20T13:50:00Z"
+          },
+          {
+            "EntryIndex": 2330,
+            "ExitIndex": 2341,
+            "EntryPrice": 2685.415,
+            "ExitPrice": 2704.955,
+            "PnL": 58.210742101313585,
+            "PositionSize": 2.9790553787775687,
+            "Timestamp": "2024-10-20T18:30:00Z"
+          },
+          {
+            "EntryIndex": 2360,
+            "ExitIndex": 2364,
+            "EntryPrice": 2702.575,
+            "ExitPrice": 2707.715,
+            "PnL": 15.215118914369535,
+            "PositionSize": 2.9601398666086705,
+            "Timestamp": "2024-10-20T20:25:00Z"
+          },
+          {
+            "EntryIndex": 2440,
+            "ExitIndex": 2645,
+            "EntryPrice": 2731.845,
+            "ExitPrice": 2683.435,
+            "PnL": -141.76499764810808,
+            "PositionSize": 2.928423830781006,
+            "Timestamp": "2024-10-21T19:50:00Z"
+          },
+          {
+            "EntryIndex": 2684,
+            "ExitIndex": 2720,
+            "EntryPrice": 2672.995,
+            "ExitPrice": 2656.055,
+            "PnL": -50.699683314035696,
+            "PositionSize": 2.992897480167387,
+            "Timestamp": "2024-10-22T02:05:00Z"
+          },
+          {
+            "EntryIndex": 2796,
+            "ExitIndex": 2874,
+            "EntryPrice": 2636.515,
+            "ExitPrice": 2638.365,
+            "PnL": 5.613470812796144,
+            "PositionSize": 3.034308547457524,
+            "Timestamp": "2024-10-22T14:55:00Z"
+          },
+          {
+            "EntryIndex": 2895,
+            "ExitIndex": 2921,
+            "EntryPrice": 2609.075,
+            "ExitPrice": 2624.125,
+            "PnL": 46.14662284526208,
+            "PositionSize": 3.0662207870605664,
+            "Timestamp": "2024-10-22T18:50:00Z"
+          },
+          {
+            "EntryIndex": 2931,
+            "ExitIndex": 2936,
+            "EntryPrice": 2629.545,
+            "ExitPrice": 2629.105,
+            "PnL": -1.338634630706235,
+            "PositionSize": 3.042351433422884,
+            "Timestamp": "2024-10-22T20:05:00Z"
+          },
+          {
+            "EntryIndex": 2976,
+            "ExitIndex": 3043,
+            "EntryPrice": 2627.585,
+            "ExitPrice": 2613.815,
+            "PnL": -41.92442870544622,
+            "PositionSize": 3.044620821020063,
+            "Timestamp": "2024-10-23T05:00:00Z"
+          },
+          {
+            "EntryIndex": 3076,
+            "ExitIndex": 3148,
+            "EntryPrice": 2604.555,
+            "ExitPrice": 2584.995,
+            "PnL": -60.07936096569304,
+            "PositionSize": 3.071541971661207,
+            "Timestamp": "2024-10-23T13:45:00Z"
+          },
+          {
+            "EntryIndex": 3162,
+            "ExitIndex": 3219,
+            "EntryPrice": 2563.005,
+            "ExitPrice": 2509.155,
+            "PnL": -168.08394833408275,
+            "PositionSize": 3.1213360879124052,
+            "Timestamp": "2024-10-23T19:40:00Z"
+          },
+          {
+            "EntryIndex": 3318,
+            "ExitIndex": 3332,
+            "EntryPrice": 2544.195,
+            "ExitPrice": 2556.395,
+            "PnL": 38.36183940303275,
+            "PositionSize": 3.144413065822403,
+            "Timestamp": "2024-10-24T05:05:00Z"
+          },
+          {
+            "EntryIndex": 3354,
+            "ExitIndex": 3405,
+            "EntryPrice": 2547.695,
+            "ExitPrice": 2521.795,
+            "PnL": -81.32841647057398,
+            "PositionSize": 3.1400933000221505,
+            "Timestamp": "2024-10-24T11:10:00Z"
+          },
+          {
+            "EntryIndex": 3442,
+            "ExitIndex": 3447,
+            "EntryPrice": 2515.255,
+            "ExitPrice": 2529.075,
+            "PnL": 43.95578181933704,
+            "PositionSize": 3.180592027448478,
+            "Timestamp": "2024-10-24T14:40:00Z"
+          },
+          {
+            "EntryIndex": 3465,
+            "ExitIndex": 3499,
+            "EntryPrice": 2514.085,
+            "ExitPrice": 2523.085,
+            "PnL": 28.638649846763077,
+            "PositionSize": 3.1820722051958974,
+            "Timestamp": "2024-10-24T19:00:00Z"
+          },
+          {
+            "EntryIndex": 3566,
+            "ExitIndex": 3598,
+            "EntryPrice": 2526.935,
+            "ExitPrice": 2528.625,
+            "PnL": 5.350355272296445,
+            "PositionSize": 3.1658906936664337,
+            "Timestamp": "2024-10-25T03:15:00Z"
+          },
+          {
+            "EntryIndex": 3609,
+            "ExitIndex": 3661,
+            "EntryPrice": 2513.645,
+            "ExitPrice": 2506.355,
+            "PnL": -23.201366939245514,
+            "PositionSize": 3.182629209773063,
+            "Timestamp": "2024-10-25T08:30:00Z"
+          },
+          {
+            "EntryIndex": 3715,
+            "ExitIndex": 3726,
+            "EntryPrice": 2533.555,
+            "ExitPrice": 2551.3365,
+            "PnL": 56.14719238382394,
+            "PositionSize": 3.157618445228118,
+            "Timestamp": "2024-10-25T13:55:00Z"
+          },
+          {
+            "EntryIndex": 3747,
+            "ExitIndex": 3815,
+            "EntryPrice": 2533.985,
+            "ExitPrice": 2488.385,
+            "PnL": -143.96296742088117,
+            "PositionSize": 3.157082618878979,
+            "Timestamp": "2024-10-25T21:20:00Z"
+          },
+          {
+            "EntryIndex": 3834,
+            "ExitIndex": 3888,
+            "EntryPrice": 2463.725,
+            "ExitPrice": 2454.355,
+            "PnL": -30.425473622258348,
+            "PositionSize": 3.2471156480532235,
+            "Timestamp": "2024-10-26T03:25:00Z"
+          },
+          {
+            "EntryIndex": 3966,
+            "ExitIndex": 3972,
+            "EntryPrice": 2464.865,
+            "ExitPrice": 2471.695,
+            "PnL": 22.16754264432448,
+            "PositionSize": 3.2456138571483515,
+            "Timestamp": "2024-10-26T10:25:00Z"
+          },
+          {
+            "EntryIndex": 3984,
+            "ExitIndex": 3991,
+            "EntryPrice": 2462.765,
+            "ExitPrice": 2476.675,
+            "PnL": 45.184985169109886,
+            "PositionSize": 3.2483813924593012,
+            "Timestamp": "2024-10-26T12:00:00Z"
+          },
+          {
+            "EntryIndex": 4013,
+            "ExitIndex": 4048,
+            "EntryPrice": 2464.725,
+            "ExitPrice": 2472.405,
+            "PnL": 24.927730274169477,
+            "PositionSize": 3.245798212782361,
+            "Timestamp": "2024-10-26T16:45:00Z"
+          },
+          {
+            "EntryIndex": 4126,
+            "ExitIndex": 4181,
+            "EntryPrice": 2484.275,
+            "ExitPrice": 2481.005,
+            "PnL": -10.530235179277685,
+            "PositionSize": 3.220255406506955,
+            "Timestamp": "2024-10-27T03:50:00Z"
+          },
+          {
+            "EntryIndex": 4214,
+            "ExitIndex": 4282,
+            "EntryPrice": 2477.605,
+            "ExitPrice": 2473.315,
+            "PnL": -13.852086995303848,
+            "PositionSize": 3.2289247075300618,
+            "Timestamp": "2024-10-27T12:15:00Z"
+          },
+          {
+            "EntryIndex": 4322,
+            "ExitIndex": 4324,
+            "EntryPrice": 2495.135,
+            "ExitPrice": 2503.5665,
+            "PnL": 27.033407010040733,
+            "PositionSize": 3.2062393417590864,
+            "Timestamp": "2024-10-27T15:45:00Z"
+          },
+          {
+            "EntryIndex": 4341,
+            "ExitIndex": 4390,
+            "EntryPrice": 2501.871,
+            "ExitPrice": 2495.505,
+            "PnL": -20.355965595348536,
+            "PositionSize": 3.197606910987839,
+            "Timestamp": "2024-10-27T21:15:00Z"
+          },
+          {
+            "EntryIndex": 4439,
+            "ExitIndex": 4507,
+            "EntryPrice": 2495.445,
+            "ExitPrice": 2493.235,
+            "PnL": -7.084908703658131,
+            "PositionSize": 3.205841042379192,
+            "Timestamp": "2024-10-28T07:00:00Z"
+          },
+          {
+            "EntryIndex": 4536,
+            "ExitIndex": 4541,
+            "EntryPrice": 2507.1635,
+            "ExitPrice": 2534.355,
+            "PnL": 86.76418590171609,
+            "PositionSize": 3.1908569185854545,
+            "Timestamp": "2024-10-28T09:50:00Z"
+          },
+          {
+            "EntryIndex": 4578,
+            "ExitIndex": 4603,
+            "EntryPrice": 2526.035,
+            "ExitPrice": 2518.645,
+            "PnL": -23.404267953531498,
+            "PositionSize": 3.1670186675956566,
+            "Timestamp": "2024-10-28T15:00:00Z"
+          },
+          {
+            "EntryIndex": 4611,
+            "ExitIndex": 4654,
+            "EntryPrice": 2508.555,
+            "ExitPrice": 2517.415,
+            "PnL": 28.255310328057522,
+            "PositionSize": 3.1890869444759726,
+            "Timestamp": "2024-10-28T19:15:00Z"
+          },
+          {
+            "EntryIndex": 4797,
+            "ExitIndex": 4814,
+            "EntryPrice": 2609.405,
+            "ExitPrice": 2623.082,
+            "PnL": 41.93139815398407,
+            "PositionSize": 3.0658330155724975,
+            "Timestamp": "2024-10-29T08:35:00Z"
+          },
+          {
+            "EntryIndex": 4859,
+            "ExitIndex": 4878,
+            "EntryPrice": 2624.275,
+            "ExitPrice": 2636.855,
+            "PnL": 38.34963942422187,
+            "PositionSize": 3.0484610035152695,
+            "Timestamp": "2024-10-29T13:55:00Z"
+          },
+          {
+            "EntryIndex": 4944,
+            "ExitIndex": 4977,
+            "EntryPrice": 2636.825,
+            "ExitPrice": 2629.145,
+            "PnL": -23.300749954964292,
+            "PositionSize": 3.033951817052707,
+            "Timestamp": "2024-10-29T22:10:00Z"
+          },
+          {
+            "EntryIndex": 4997,
+            "ExitIndex": 4999,
+            "EntryPrice": 2639.825,
+            "ExitPrice": 2639.275,
+            "PnL": -1.6667771537877647,
+            "PositionSize": 3.0305039159792573,
+            "Timestamp": "2024-10-30T00:00:00Z"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "timeframe": "15min",
+    "granularity": 900,
+    "results": {
+      "advanced_scalping": {
+        "TotalTrades": 38,
+        "WinningTrades": 31,
+        "LosingTrades": 7,
+        "WinRate": 0.8157894736842105,
+        "TotalProfit": 1353.3399433420345,
+        "FinalBalance": 11353.339943342035,
+        "MaxDrawdown": 813.0934939646268,
+        "BestTrade": 286.55290432064544,
+        "WorstTrade": -757.6333253935454,
+        "TradeHistory": [
+          {
+            "EntryIndex": 162,
+            "ExitIndex": 229,
+            "EntryPrice": 2277.555,
+            "ExitPrice": 2359.135,
+            "PnL": 286.55290432064544,
+            "PositionSize": 3.5125386653670523,
+            "Timestamp": "2024-09-10T07:30:00Z"
+          },
+          {
+            "EntryIndex": 254,
+            "ExitIndex": 273,
+            "EntryPrice": 2330.575,
+            "ExitPrice": 2387.785,
+            "PnL": 196.38072149576843,
+            "PositionSize": 3.432629286763998,
+            "Timestamp": "2024-09-10T18:30:00Z"
+          },
+          {
+            "EntryIndex": 301,
+            "ExitIndex": 398,
+            "EntryPrice": 2358.6525,
+            "ExitPrice": 2371.289,
+            "PnL": 42.86006522792138,
+            "PositionSize": 3.39176712126943,
+            "Timestamp": "2024-09-12T01:45:00Z"
+          },
+          {
+            "EntryIndex": 434,
+            "ExitIndex": 505,
+            "EntryPrice": 2343.835,
+            "ExitPrice": 2351.425,
+            "PnL": 25.906260466287698,
+            "PositionSize": 3.4132095476004216,
+            "Timestamp": "2024-09-13T04:30:00Z"
+          },
+          {
+            "EntryIndex": 511,
+            "ExitIndex": 530,
+            "EntryPrice": 2344.965,
+            "ExitPrice": 2370.315,
+            "PnL": 86.4831671261614,
+            "PositionSize": 3.411564778152336,
+            "Timestamp": "2024-09-13T10:45:00Z"
+          },
+          {
+            "EntryIndex": 545,
+            "ExitIndex": 548,
+            "EntryPrice": 2363.3115,
+            "ExitPrice": 2394.605,
+            "PnL": 105.93102094243643,
+            "PositionSize": 3.385080637909971,
+            "Timestamp": "2024-09-13T15:15:00Z"
+          },
+          {
+            "EntryIndex": 655,
+            "ExitIndex": 923,
+            "EntryPrice": 2399.482,
+            "ExitPrice": 2316.985,
+            "PnL": -275.04936482124134,
+            "PositionSize": 3.3340529330914075,
+            "Timestamp": "2024-09-17T13:00:00Z"
+          },
+          {
+            "EntryIndex": 969,
+            "ExitIndex": 1039,
+            "EntryPrice": 2315.995,
+            "ExitPrice": 2317.035,
+            "PnL": 3.59240844647749,
+            "PositionSize": 3.454238890843861,
+            "Timestamp": "2024-09-18T18:00:00Z"
+          },
+          {
+            "EntryIndex": 1048,
+            "ExitIndex": 1052,
+            "EntryPrice": 2309.315,
+            "ExitPrice": 2333.645,
+            "PnL": 84.28473378469293,
+            "PositionSize": 3.464230735088088,
+            "Timestamp": "2024-09-18T21:15:00Z"
+          },
+          {
+            "EntryIndex": 1162,
+            "ExitIndex": 1174,
+            "EntryPrice": 2446.705,
+            "ExitPrice": 2520.005,
+            "PnL": 239.66926948692085,
+            "PositionSize": 3.269703540067125,
+            "Timestamp": "2024-09-20T03:45:00Z"
+          },
+          {
+            "EntryIndex": 1213,
+            "ExitIndex": 1218,
+            "EntryPrice": 2524.8535,
+            "ExitPrice": 2545.495,
+            "PnL": 65.4026065274665,
+            "PositionSize": 3.1685006674644467,
+            "Timestamp": "2024-09-20T14:45:00Z"
+          },
+          {
+            "EntryIndex": 1408,
+            "ExitIndex": 1455,
+            "EntryPrice": 2562.598,
+            "ExitPrice": 2620.605,
+            "PnL": 181.0880988746593,
+            "PositionSize": 3.12183182848034,
+            "Timestamp": "2024-09-23T02:00:00Z"
+          },
+          {
+            "EntryIndex": 1599,
+            "ExitIndex": 1646,
+            "EntryPrice": 2614.195,
+            "ExitPrice": 2648.215,
+            "PnL": 104.108530541906,
+            "PositionSize": 3.060215477422283,
+            "Timestamp": "2024-09-25T01:45:00Z"
+          },
+          {
+            "EntryIndex": 1657,
+            "ExitIndex": 1743,
+            "EntryPrice": 2627.505,
+            "ExitPrice": 2590.185,
+            "PnL": -113.62870860378919,
+            "PositionSize": 3.0447135210018406,
+            "Timestamp": "2024-09-26T02:00:00Z"
+          },
+          {
+            "EntryIndex": 1886,
+            "ExitIndex": 1888,
+            "EntryPrice": 2661.405,
+            "ExitPrice": 2689.965,
+            "PnL": 85.8493915807622,
+            "PositionSize": 3.005931077757786,
+            "Timestamp": "2024-09-27T14:15:00Z"
+          },
+          {
+            "EntryIndex": 1950,
+            "ExitIndex": 2085,
+            "EntryPrice": 2681.515,
+            "ExitPrice": 2664.905,
+            "PnL": -49.554076706637055,
+            "PositionSize": 2.9833881220131264,
+            "Timestamp": "2024-09-29T15:30:00Z"
+          },
+          {
+            "EntryIndex": 2114,
+            "ExitIndex": 2157,
+            "EntryPrice": 2654.425,
+            "ExitPrice": 2623.525,
+            "PnL": -93.12751349162303,
+            "PositionSize": 3.0138353880784066,
+            "Timestamp": "2024-09-30T09:30:00Z"
+          },
+          {
+            "EntryIndex": 2158,
+            "ExitIndex": 2233,
+            "EntryPrice": 2606.105,
+            "ExitPrice": 2643.568,
+            "PnL": 115.00073865020737,
+            "PositionSize": 3.0697151496198054,
+            "Timestamp": "2024-10-01T04:30:00Z"
+          },
+          {
+            "EntryIndex": 2269,
+            "ExitIndex": 2459,
+            "EntryPrice": 2581.935,
+            "ExitPrice": 2337.415,
+            "PnL": -757.6333253935454,
+            "PositionSize": 3.0984513552819624,
+            "Timestamp": "2024-10-03T13:00:00Z"
+          },
+          {
+            "EntryIndex": 2466,
+            "ExitIndex": 2509,
+            "EntryPrice": 2316.495,
+            "ExitPrice": 2366.247,
+            "PnL": 171.81819947809169,
+            "PositionSize": 3.4534933164112367,
+            "Timestamp": "2024-10-04T01:30:00Z"
+          },
+          {
+            "EntryIndex": 2653,
+            "ExitIndex": 2732,
+            "EntryPrice": 2412.325,
+            "ExitPrice": 2422.6615,
+            "PnL": 34.27896324085784,
+            "PositionSize": 3.316302736986089,
+            "Timestamp": "2024-10-06T09:15:00Z"
+          },
+          {
+            "EntryIndex": 2781,
+            "ExitIndex": 2793,
+            "EntryPrice": 2428.325,
+            "ExitPrice": 2477.195,
+            "PnL": 160.99986616289152,
+            "PositionSize": 3.2944519370347938,
+            "Timestamp": "2024-10-07T00:30:00Z"
+          },
+          {
+            "EntryIndex": 2829,
+            "ExitIndex": 2848,
+            "EntryPrice": 2453.285,
+            "ExitPrice": 2505.395,
+            "PnL": 169.92726079521952,
+            "PositionSize": 3.260933809157918,
+            "Timestamp": "2024-10-07T14:15:00Z"
+          },
+          {
+            "EntryIndex": 2866,
+            "ExitIndex": 2942,
+            "EntryPrice": 2423.885,
+            "ExitPrice": 2446.965,
+            "PnL": 76.17523108563236,
+            "PositionSize": 3.300486615495347,
+            "Timestamp": "2024-10-08T13:45:00Z"
+          },
+          {
+            "EntryIndex": 3057,
+            "ExitIndex": 3215,
+            "EntryPrice": 2417.755,
+            "ExitPrice": 2419.435,
+            "PnL": 5.5588758993358525,
+            "PositionSize": 3.308854701985949,
+            "Timestamp": "2024-10-11T10:00:00Z"
+          },
+          {
+            "EntryIndex": 3355,
+            "ExitIndex": 3362,
+            "EntryPrice": 2477.775,
+            "ExitPrice": 2486.055,
+            "PnL": 26.733662257467863,
+            "PositionSize": 3.2287031711918703,
+            "Timestamp": "2024-10-12T22:45:00Z"
+          },
+          {
+            "EntryIndex": 3381,
+            "ExitIndex": 3463,
+            "EntryPrice": 2457.005,
+            "ExitPrice": 2459.005,
+            "PnL": 6.511993260087026,
+            "PositionSize": 3.255996630043513,
+            "Timestamp": "2024-10-14T00:00:00Z"
+          },
+          {
+            "EntryIndex": 3580,
+            "ExitIndex": 3614,
+            "EntryPrice": 2601.795,
+            "ExitPrice": 2670.275,
+            "PnL": 210.56232331909382,
+            "PositionSize": 3.0748002821129345,
+            "Timestamp": "2024-10-15T13:45:00Z"
+          },
+          {
+            "EntryIndex": 3793,
+            "ExitIndex": 3814,
+            "EntryPrice": 2606.795,
+            "ExitPrice": 2630.405,
+            "PnL": 72.4567908101712,
+            "PositionSize": 3.0689026179657266,
+            "Timestamp": "2024-10-17T15:45:00Z"
+          },
+          {
+            "EntryIndex": 3823,
+            "ExitIndex": 3854,
+            "EntryPrice": 2586.2855,
+            "ExitPrice": 2643.125,
+            "PnL": 175.8181762995628,
+            "PositionSize": 3.093239319479634,
+            "Timestamp": "2024-10-18T01:45:00Z"
+          },
+          {
+            "EntryIndex": 3904,
+            "ExitIndex": 3908,
+            "EntryPrice": 2629.055,
+            "ExitPrice": 2649.915,
+            "PnL": 63.47527914022337,
+            "PositionSize": 3.042918463097938,
+            "Timestamp": "2024-10-18T15:15:00Z"
+          },
+          {
+            "EntryIndex": 3989,
+            "ExitIndex": 4003,
+            "EntryPrice": 2636.305,
+            "ExitPrice": 2652.655,
+            "PnL": 49.61489660718439,
+            "PositionSize": 3.034550251203871,
+            "Timestamp": "2024-10-19T15:00:00Z"
+          },
+          {
+            "EntryIndex": 4056,
+            "ExitIndex": 4089,
+            "EntryPrice": 2644.365,
+            "ExitPrice": 2651.915,
+            "PnL": 22.84102232483076,
+            "PositionSize": 3.0253009701761866,
+            "Timestamp": "2024-10-20T12:30:00Z"
+          },
+          {
+            "EntryIndex": 4170,
+            "ExitIndex": 4427,
+            "EntryPrice": 2716.455,
+            "ExitPrice": 2556.805,
+            "PnL": -470.1716023272988,
+            "PositionSize": 2.9450147342768465,
+            "Timestamp": "2024-10-24T01:00:00Z"
+          },
+          {
+            "EntryIndex": 4459,
+            "ExitIndex": 4507,
+            "EntryPrice": 2522.5625,
+            "ExitPrice": 2547.615,
+            "PnL": 79.45095512995138,
+            "PositionSize": 3.171378310745517,
+            "Timestamp": "2024-10-24T21:00:00Z"
+          },
+          {
+            "EntryIndex": 4535,
+            "ExitIndex": 4577,
+            "EntryPrice": 2513.645,
+            "ExitPrice": 2540.485,
+            "PnL": 85.42176799030948,
+            "PositionSize": 3.182629209773063,
+            "Timestamp": "2024-10-25T14:30:00Z"
+          },
+          {
+            "EntryIndex": 4588,
+            "ExitIndex": 4696,
+            "EntryPrice": 2517.275,
+            "ExitPrice": 2505.335,
+            "PnL": -37.94579455959312,
+            "PositionSize": 3.178039745359543,
+            "Timestamp": "2024-10-26T20:15:00Z"
+          },
+          {
+            "EntryIndex": 4870,
+            "ExitIndex": 4893,
+            "EntryPrice": 2500.295,
+            "ExitPrice": 2536.454,
+            "PnL": 115.69514797253932,
+            "PositionSize": 3.1996224445515358,
+            "Timestamp": "2024-10-28T21:30:00Z"
+          }
+        ]
+      }
+    }
+  }
+]

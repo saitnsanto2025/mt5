@@ -1,0 +1,78 @@
+version: '3.9'
+
+services:
+  trading-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: okrin-trading-bot
+    restart: unless-stopped
+
+    # Resource limits to prevent runaway memory usage
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 128M
+
+    # Secrets (DERIV_TOKEN, TELEGRAM_TOKEN) are read from .env
+    env_file:
+      - path: .env
+        required: false
+
+    # Environment variables (override config.yaml if needed)
+    environment:
+      - TZ=UTC
+      - GOMAXPROCS=2
+
+    # Volumes for persistent data
+    volumes:
+      # Mount config from host (allows hot config updates)
+      - ./config.yaml:/app/config.yaml:ro
+
+      # Persist logs outside container
+      - ./logs:/app/logs
+
+      # Persist data outside container (if needed)
+      - ./data:/app/data
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        compress: "true"
+
+    # Network mode (bridge is default, host for better performance if needed)
+    network_mode: bridge
+
+    # Health check (uses Dockerfile HEALTHCHECK)
+    healthcheck:
+      test: ["CMD", "pgrep", "-x", "bot"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    # Labels for organization
+    labels:
+      - "com.okrin.service=trading-bot"
+      - "com.okrin.environment=production"
+      - "com.okrin.version=2.0"
+
+# Networks (optional - for multi-container setups)
+networks:
+  default:
+    name: okrin-network
+    driver: bridge
+
+# Volumes (named volumes for easier management)
+volumes:
+  logs:
+    driver: local
+  data:
+    driver: local

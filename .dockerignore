@@ -1,0 +1,73 @@
+# Git files
+.git
+.gitignore
+.github
+
+# Documentation
+*.md
+docs/
+TRADING_CONFIGURATION.md
+COMPREHENSIVE_BACKTEST_ANALYSIS.md
+IMPLEMENTATION_SUMMARY.md
+STALENESS_DIAGNOSTIC_REPORT.md
+LIVE_TRADING_REVIEW.md
+STABILITY_FIXES_APPLIED.md
+DEPLOYMENT_CHECKLIST.md
+BACKTEST_RESULTS.md
+
+# Build artifacts
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bot
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Backtest results
+results*.json
+backtest_*.json
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Test files
+*_test.go
+testdata/
+
+# Temporary files
+tmp/
+temp/
+data/
+*.tmp
+
+# Docker files (don't need in image)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Scripts (if any)
+scripts/
+*.sh
+
+# Other
+coverage.txt
+coverage.out
+*.prof

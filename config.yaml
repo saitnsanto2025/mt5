@@ -1,0 +1,161 @@
+# Timeframe-specific strategy configurations
+timeframes:
+  - name: "1min"
+    granularity: 60
+    strategies:
+      - type: "advanced_scalping"
+        rsi_period: 14           # Standard RSI
+        bb_period: 20            # Standard BB
+        bb_std_dev: 2.0          # Standard deviation
+        volume_sma_period: 20    # Standard volume period
+        support_resistance_period: 50 # Longer lookback for stability
+
+  - name: "5min"
+    granularity: 300
+    strategies:
+      - type: "advanced_scalping"
+        rsi_period: 14           # Standard RSI period
+        bb_period: 20            # Standard BB period
+        bb_std_dev: 2.0          # Standard deviation
+        volume_sma_period: 20    # Volume analysis
+        support_resistance_period: 50 # Key levels lookback
+
+  - name: "15min"
+    granularity: 900
+    strategies:
+      - type: "advanced_scalping"
+        rsi_period: 21           # Longer period for smoother signals
+        bb_period: 30            # Longer period for more stable bands
+        bb_std_dev: 2.2          # Slightly wider bands
+        volume_sma_period: 25    # Longer volume average
+        support_resistance_period: 100 # Much longer lookback for key levels
+
+deriv:
+  # Set via the DERIV_TOKEN environment variable (see .env.example)
+  token: ""
+  app_id: 75856
+
+backtest:
+  start: "2024-09-01T00:00:00Z"
+  end: "2024-10-30T00:00:00Z"
+  symbols:
+    - "cryBTCUSD"
+    - "cryETHUSD"
+    - "BOOM1000"
+
+# Live trading configuration
+# 🚀 OPTIMIZED BASED ON COMPREHENSIVE BACKTEST (51 combinations tested)
+# Test Period: Sep 1 - Oct 30, 2024 | Initial Capital: $10,000
+# Results: 52.9% profitable combinations | Best Timeframe: 5min (+$7,030 total)
+live_trading:
+  # TOP 5 SYMBOLS (ranked by total profit and risk-adjusted performance)
+  # Symbol Performance Summary (5min timeframe):
+  # - cryBTCUSD: +$2,031 (70.97% WR, $404 max DD, 5.03 risk ratio) ⭐⭐⭐⭐⭐
+  # - cryETHUSD: +$1,177 (62.86% WR, $1,296 max DD, 0.91 risk ratio) ⭐⭐⭐⭐
+  # - BOOM1000:  +$1,452 (75.00% WR, $238 max DD, 6.09 risk ratio) ⭐⭐⭐⭐⭐
+  # - R_75:      +$2,874 (65.79% WR, $1,777 max DD, 1.62 risk ratio) ⭐⭐⭐⭐
+  # - CRASH500:  +$1,776 (66.67% WR, $286 max DD, 6.20 risk ratio) ⭐⭐⭐⭐
+
+  symbols:
+    - "cryBTCUSD"    # TIER 1: Best overall (profitable on ALL timeframes)
+    - "BOOM1000"     # TIER 1: Excellent risk/reward, high win rate
+    - "cryETHUSD"    # TIER 1: Highest win rates (88.89% on 15min!)
+    - "R_75"         # TIER 2: Highest absolute profit, higher volatility
+    - "CRASH500"     # TIER 2: Great on 15min, good risk/reward
+
+    # RECOMMENDED START: Trade only cryBTCUSD for 1-2 weeks, then add BOOM1000
+    # After success, gradually add cryETHUSD, then R_75, then CRASH500
+
+    # BACKUP OPTIONS (enable after mastering top 5):
+    # - "frxXAGUSD"  # +$1,044 on 5min, 64% WR (Silver commodity)
+    # - "frxXAUUSD"  # +$461 on 5min, 85.71% WR (Gold - very high WR!)
+    # - "R_100"      # +$1,351 on 5min BUT $3,075 max DD (use cautiously)
+
+  currency: "USD"
+  candle_interval: 300             # 5min (300s) - OPTIMAL TIMEFRAME ⭐ (+$7,030 vs $2,094 on 15min)
+  max_concurrent_trades: 3         # Increased to 3 (from 2) to allow portfolio diversification
+  strategy_name: "advanced_scalping"
+
+  # Take Profit / Stop Loss Configuration (optimized for 5min timeframe)
+  # Based on observed profit factors and drawdowns from backtest
+  base_take_profit_percent: 60.0   # Increased from 50% (crypto showed good profit potential)
+  base_stop_loss_percent: 70.0     # Tightened from 80% (better risk management)
+  tp_sl_adjustment_range: 0.4      # Increased flexibility based on signal strength
+  
+  # Automatic trade closure settings
+  auto_close_enabled: true         # Enable automatic trade closure
+  max_trade_hold_time: 86400       # Max hold time in seconds (24 hours)
+  close_on_opposite_signal: true   # Close on opposite signal
+  close_on_weak_signal: true       # Close when signal weakens
+  weak_signal_threshold: 0.3       # Threshold for weak signal (0.0-1.0)
+
+# Backtesting-specific risk configuration
+backtest_risk:
+  # Core risk limits for backtesting
+  initial_equity: 10000          # Starting balance for backtesting
+  max_open: 5                    # Higher limit for stress testing
+  max_dd_pct: 0.10              # Higher drawdown for testing (10%)
+  max_risk_per_trade: 0.02      # Higher risk per trade for testing (2%)
+  max_consec_losses: 5          # More losses allowed in testing
+  
+  # Backtesting-specific parameters
+  commission_rate: 0.001        # Simulate trading costs (0.1%)
+  slippage_pct: 0.001           # Simulate price slippage (0.1%)
+  use_static_sizing: true       # Use static position sizing for consistent testing
+  
+  # Static position sizing for backtesting
+  base_stake_amount: 10.0       # Fixed stake amount
+  base_multiplier: 30           # Fixed multiplier
+  min_multiplier: 10            # Minimum multiplier
+  max_multiplier: 50            # Maximum multiplier
+
+# Live trading-specific risk configuration
+# 🎯 OPTIMIZED BASED ON BACKTEST DRAWDOWN DATA:
+# - cryBTCUSD 5min: Max DD $404 (4.04% of $10K)
+# - BOOM1000 5min:  Max DD $238 (2.38%)
+# - cryETHUSD 5min: Max DD $1,296 (12.96%) - highest
+# - R_75 5min:      Max DD $1,777 (17.77%) - very high
+# Conservative settings to handle worst-case scenarios
+live_risk:
+  # Core risk limits (adjusted for actual observed drawdowns)
+  use_dynamic_balance: true     # Get balance from broker API
+  max_open: 5                   # Increased from 3 to allow 5-symbol portfolio (1 per symbol)
+  max_dd_pct: 0.05              # Increased from 1.5% to 5% (backtest showed 4-18% max DD)
+  max_risk_per_trade: 0.015     # Increased from 0.8% to 1.5% (more aligned with backtest)
+  max_consec_losses: 4          # Increased from 3 to 4 (backtests had 40-70 trades)
+
+  # Live trading safeguards
+  balance_refresh_interval: 300 # Refresh balance every 5 minutes (matches 5min candles)
+  emergency_stop_enabled: true  # Critical: Enable emergency stop on connection loss
+  max_daily_loss_pct: 0.08      # Increased from 5% to 8% (allow for normal variance)
+
+  # Dynamic position sizing (optimized for crypto + derivatives)
+  # Crypto typically requires smaller positions due to higher volatility
+  base_stake_percent: 0.015     # Reduced from 2% to 1.5% (more conservative)
+  min_stake_amount: 5.0         # Minimum stake (for low balance accounts)
+  max_stake_amount: 100.0       # Increased from $50 to $100 (for larger accounts)
+  base_multiplier: 25           # Reduced from 30 to 25 (more conservative start)
+  min_multiplier: 15            # Reduced from 20 to 15 (allow smaller positions)
+  max_multiplier: 50            # Keep at 50 for high-confidence trades
+
+  # Signal-based adjustments (optimized for observed win rates)
+  confidence_scaling: 1.5       # Increased from 1.2 to 1.5 (reward high confidence)
+  risk_scaling: 0.9             # Reduced from 1.0 to 0.9 (slightly reduce on risky signals)
+
+  # Risk level adjustments (fine-tuned for crypto volatility)
+  high_risk_reduction: 0.4      # Increased reduction from 50% to 60% (be more cautious)
+  medium_risk_reduction: 0.75   # Slightly more aggressive from 0.8 to 0.75
+  low_risk_boost: 1.4           # Increased boost from 1.3 to 1.4 (capitalize on good setups)
+
+# Default timeframe for live trading (MUST match candle_interval)
+# ⭐ CRITICAL: Set to 5min based on backtest results
+# 5min Performance: +$7,030 total profit across all symbols
+# 15min Performance: +$2,094 total profit (3x worse!)
+# 1min Performance: +$1,444 total profit (5x worse!)
+default_timeframe: "5min"
+
+telegram:
+  # Set via the TELEGRAM_TOKEN environment variable (see .env.example)
+  token: ""
+  chat_id: -1003109822744
+  # chat_id: 6253473290
