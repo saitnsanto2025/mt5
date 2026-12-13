@@ -46,3 +46,18 @@ func TestRejectsBadOHLC(t *testing.T) {
 		t.Fatal("expected error for high < low")
 	}
 }
+
+func TestMT5Export(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "mt5.csv")
+	body := "<DATE>\t<TIME>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\t<TICKVOL>\t<VOL>\t<SPREAD>\n" +
+		"2024.09.01\t00:00:00\t100\t101\t99\t100.5\t42\t0\t150\n" +
+		"2024.09.01\t00:05:00\t100.5\t102\t100\t101\t40\t0\t150\n"
+	os.WriteFile(p, []byte(body), 0o644)
+	out, err := LoadCSV(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out) != 2 || out[0].Epoch != 1725148800 || out[1].Epoch != 1725149100 || out[1].Close != 101 || out[0].Volume != 42 {
+		t.Fatalf("unexpected %+v", out)
+	}
+}

@@ -3,6 +3,7 @@
 package data
 
 import (
+	"bytes"
 	"encoding/csv"
 	"fmt"
 	"io"
@@ -12,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf16"
 )
 
 // Candle is one OHLC bar. Epoch is the bar's open time in Unix seconds.
@@ -42,9 +44,20 @@ func LoadCSV(path string) ([]Candle, error) {
 	}
 	defer f.Close()
 
-	r := csv.NewReader(f)
+	raw, err := io.ReadAll(f)
+	if err != nil {
+		return nil, err
+	}
+	raw = bytes.TrimPrefix(raw, []byte("\xef\xbb\xbf")) // UTF-8 BOM
+	if len(raw) >= 2 && raw[0] == 0xff && raw[1] == 0xfe {
+		raw = decodeUTF16LE(raw[2:]) // some MT5 builds export UTF-16
+	}
+
+	r := csv.NewReader(bytes.NewReader(raw))
 	r.FieldsPerRecord = -1
 	r.TrimLeadingSpace = true
+	r.LazyQuotes = true
+	r.Comma = sniffDelimiter(raw)
 
 	var out []Candle
 	line := 0
@@ -57,6 +70,11 @@ func LoadCSV(path string) ([]Candle, error) {
 			return nil, fmt.Errorf("%s line %d: %w", path, line+1, err)
 		}
 		line++
+		// MetaTrader exports date and time as separate columns
+		// (<DATE> <TIME> <OPEN> ...); merge them into one time field.
+		if len(rec) >= 6 && !strings.Contains(rec[0], ":") && strings.Contains(rec[1], ":") {
+			rec = append([]string{rec[0] + " " + rec[1]}, rec[2:]...)
+		}
 		if len(rec) < 5 {
 			return nil, fmt.Errorf("%s line %d: need at least 5 columns (time,open,high,low,close)", path, line)
 		}
@@ -135,10 +153,33 @@ func parseTime(s string) (int64, error) {
 		}
 		return n, nil
 	}
-	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006.01.02 15:04", "2006-01-02 15:04"} {
+	for _, layout := range []string{time.RFC3339, "2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006.01.02 15:04", "2006.01.02 15:04:05", "2006-01-02 15:04"} {
 		if t, err := time.ParseInLocation(layout, s, time.UTC); err == nil {
 			return t.Unix(), nil
 		}
 	}
 	return 0, fmt.Errorf("unrecognised time %q", s)
+}
+
+// sniffDelimiter picks tab, semicolon or comma from the first line.
+func sniffDelimiter(raw []byte) rune {
+	first := raw
+	if i := bytes.IndexByte(raw, '\n'); i >= 0 {
+		first = raw[:i]
+	}
+	switch {
+	case bytes.Contains(first, []byte("\t")):
+		return '\t'
+	case bytes.Contains(first, []byte(";")) && !bytes.Contains(first, []byte(",")):
+		return ';'
+	}
+	return ','
+}
+
+func decodeUTF16LE(b []byte) []byte {
+	u := make([]uint16, len(b)/2)
+	for i := range u {
+		u[i] = uint16(b[2*i]) | uint16(b[2*i+1])<<8
+	}
+	return []byte(string(utf16.Decode(u)))
 }
