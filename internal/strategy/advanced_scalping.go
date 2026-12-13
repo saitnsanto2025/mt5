@@ -38,6 +38,7 @@ type AdvancedScalpingStrategy struct {
 
 	initialized        bool
 	lastSignalIndex    int // Prevent consecutive signals on same bar
+	lastSignalBySeries map[*techan.TimeSeries]int
 	lastDetailedSignal DetailedSignal
 	lastDetailedIndex  int
 	lastDetailedSeries *techan.TimeSeries
@@ -729,18 +730,32 @@ func (s *AdvancedScalpingStrategy) SignalWithSeries(series *techan.TimeSeries, i
 	// Save original state
 	originalSeries := s.series
 	originalInitialized := s.initialized
+	originalLastIndex := s.lastSignalIndex
 
-	// Temporarily use new series
+	// Temporarily use new series. The "no repeat signal on the same bar" guard
+	// is tracked per series: one strategy instance serves every symbol in live
+	// mode, and the series are usually the same length, so a shared index made
+	// one symbol's signal silently suppress another's on the same candle.
+	if s.lastSignalBySeries == nil {
+		s.lastSignalBySeries = make(map[*techan.TimeSeries]int)
+	}
+	if last, ok := s.lastSignalBySeries[series]; ok {
+		s.lastSignalIndex = last
+	} else {
+		s.lastSignalIndex = -1
+	}
 	s.series = series
 	s.initialized = false
 	s.Initialize()
 
 	// Generate signal
 	signal := s.Signal(index)
+	s.lastSignalBySeries[series] = s.lastSignalIndex
 
 	// Restore original state
 	s.series = originalSeries
 	s.initialized = originalInitialized
+	s.lastSignalIndex = originalLastIndex
 
 	return signal
 }

@@ -187,16 +187,35 @@ func main() {
 	liveMode := flag.Bool("live", false, "Run in live trading mode")
 	timeframeFilter := flag.String("timeframe", "", "Timeframe filter for backtesting (1min, 5min, 15min)")
 	outputFile := flag.String("output", "", "Output file for backtest results")
+
+	simMode := flag.Bool("sim", false, "Replay Telegram signals as real trades (long+short, stop/target, costs)")
+	var sf SimFlags
+	flag.StringVar(&sf.DataDir, "data", "data", "sim: folder of <SYMBOL>_<granularity>.csv candle files")
+	flag.BoolVar(&sf.Fetch, "fetch", false, "sim: download missing candle files from Deriv and cache them")
+	flag.StringVar(&sf.Symbols, "symbols", "", "sim: comma-separated symbols (default: live_trading.symbols)")
+	flag.StringVar(&sf.Start, "start", "", "sim: start time RFC3339 (default: backtest.start)")
+	flag.StringVar(&sf.End, "end", "", "sim: end time RFC3339 (default: backtest.end)")
+	flag.Float64Var(&sf.Cost, "cost", 0.001, "sim: round-trip cost as a fraction of notional (0.001 = 0.1%)")
+	flag.StringVar(&sf.CostSweep, "cost-sweep", "", "sim: comma-separated costs to compare (default 0,0.0002,0.0005,0.001,0.002)")
+	flag.Float64Var(&sf.Risk, "risk", 0.01, "sim: fraction of equity risked per trade")
+	flag.BoolVar(&sf.UseTP2, "tp2", false, "sim: target Take Profit 2 instead of Take Profit 1")
+	flag.BoolVar(&sf.Opposite, "close-opposite", false, "sim: close a trade on an opposite signal")
 	flag.Parse()
 
 	// Validate flags
-	if *backtestMode && *liveMode {
-		fmt.Fprintf(os.Stderr, "Error: Cannot specify both -backtest and -live flags\n")
+	modes := 0
+	for _, m := range []bool{*backtestMode, *liveMode, *simMode} {
+		if m {
+			modes++
+		}
+	}
+	if modes > 1 {
+		fmt.Fprintf(os.Stderr, "Error: choose only one of -backtest, -live or -sim\n")
 		os.Exit(1)
 	}
 
 	// Default to live trading if no flags specified (Docker deployment)
-	if !*backtestMode && !*liveMode {
+	if modes == 0 {
 		*liveMode = true
 	}
 
@@ -223,6 +242,14 @@ func main() {
 	if v := os.Getenv("TELEGRAM_TOKEN"); v != "" {
 		cfg.Telegram.Token = v
 	}
+
+	if *simMode {
+		sf.Timeframe = *timeframeFilter
+		sf.Output = *outputFile
+		runSim(cfg, sf)
+		return
+	}
+
 	if cfg.Deriv.Token == "" {
 		fmt.Fprintln(os.Stderr, "⚠️  DERIV_TOKEN is not set; Deriv API calls will fail")
 	}

@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"sort"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -654,6 +655,11 @@ func (c *DerivClient) calculateDelay(attempt int) time.Duration {
 
 // authorize sends the authorize request with your session token.
 func (c *DerivClient) authorize() error {
+	// Public endpoints such as ticks_history work without a token, so an
+	// unauthenticated connection is allowed for data-only use (e.g. -sim).
+	if c.token == "" {
+		return nil
+	}
 	c.reqID++
 	req := map[string]any{
 		"authorize": c.token,
@@ -743,6 +749,42 @@ func (c *DerivClient) FetchCandles(symbol string, granularity int, start, end in
 	}
 
 	return c.fetchCandlesWithRetry(symbol, granularity, start, end, 3)
+}
+
+// maxCandlesPerRequest keeps each ticks_history request under Deriv's
+// 5,000-candle cap. A single wide request silently returns only the most
+// recent 5,000 candles, which is why the old backtests covered 3–26 days
+// instead of the configured two months.
+const maxCandlesPerRequest = 4000
+
+// FetchCandlesRange fetches every candle in [start, end] by splitting the range
+// into requests that each stay under Deriv's per-request candle limit.
+func (c *DerivClient) FetchCandlesRange(symbol string, granularity int, start, end int64) ([]Candle, error) {
+	if granularity <= 0 {
+		return nil, fmt.Errorf("granularity must be positive")
+	}
+	chunk := int64(maxCandlesPerRequest * granularity)
+	seen := make(map[int64]bool)
+	var all []Candle
+	for from := start; from < end; from += chunk {
+		to := from + chunk - 1
+		if to > end {
+			to = end
+		}
+		candles, err := c.FetchCandles(symbol, granularity, from, to)
+		if err != nil {
+			return nil, fmt.Errorf("fetch %s %d-%d: %w", symbol, from, to, err)
+		}
+		for _, cd := range candles {
+			if !seen[cd.Epoch] {
+				seen[cd.Epoch] = true
+				all = append(all, cd)
+			}
+		}
+		time.Sleep(250 * time.Millisecond) // stay well inside API rate limits
+	}
+	sort.Slice(all, func(i, j int) bool { return all[i].Epoch < all[j].Epoch })
+	return all, nil
 }
 
 // fetchCandlesWithRetry attempts to fetch candles with retry logic.

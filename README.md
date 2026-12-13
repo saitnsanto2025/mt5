@@ -202,6 +202,36 @@ docker-compose --profile live up -d
 docker-compose logs -f
 ```
 
+## 🧪 Signal Simulation (`-sim`)
+
+`-sim` replays the bot's Telegram signals as a follower would trade them, and
+is the test to trust before risking money. Unlike the older `-backtest` mode
+(long-only, no costs, no stop/target, at most 5,000 candles), it:
+
+- trades **both BUY and SELL** signals
+- enters at the **next candle's open**, never the signal candle's close
+- exits at the signal's **stop loss or Take Profit 1** (`-tp2` for TP2); if a
+  candle touches both, the stop is assumed hit first
+- closes after `live_trading.max_trade_hold_time`
+- charges a **round-trip cost** (`-cost`, fraction of notional) and prints a
+  cost-sensitivity table plus the break-even cost
+- reports results in **R** (multiples of the risk to the stop), long vs short,
+  first half vs second half, and a verdict
+
+Candles come from `data/<SYMBOL>_<granularity>.csv`
+(`time,open,high,low,close[,volume]`; time as Unix seconds/ms or ISO).
+With `-fetch`, missing files are downloaded from Deriv in pages (no 5,000-candle
+cap) and cached. No API token is needed for fetching.
+
+```bash
+# Fetch Jan–Nov 2024 for the live symbols on 5min and simulate at 0.1% cost
+go run ./cmd/bot -sim -fetch -timeframe 5min \
+  -start 2024-01-01T00:00:00Z -end 2024-11-01T00:00:00Z -output sim.json
+
+# Re-run offline on the cached data with a different cost and symbols
+go run ./cmd/bot -sim -symbols cryBTCUSD,R_75 -cost 0.0005
+```
+
 ## 📊 Performance Monitoring
 
 ### Live Trading Output
