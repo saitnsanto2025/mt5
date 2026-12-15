@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"sort"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -27,12 +28,56 @@ type Candle struct {
 	Volume float64 `json:"volume"`
 }
 
+// UnmarshalJSON accepts prices and times as JSON numbers or as numeric
+// strings, since Deriv's gateways have used both.
+func (c *Candle) UnmarshalJSON(b []byte) error {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(b, &raw); err != nil {
+		return err
+	}
+	num := func(key string) (float64, error) {
+		v, ok := raw[key]
+		if !ok || string(v) == "null" {
+			return 0, nil
+		}
+		var f float64
+		if err := json.Unmarshal(v, &f); err == nil {
+			return f, nil
+		}
+		var s string
+		if err := json.Unmarshal(v, &s); err != nil {
+			return 0, fmt.Errorf("candle %s: %w", key, err)
+		}
+		return strconv.ParseFloat(s, 64)
+	}
+	var err error
+	var epoch float64
+	if epoch, err = num("epoch"); err != nil {
+		return err
+	}
+	c.Epoch = int64(epoch)
+	if c.Open, err = num("open"); err != nil {
+		return err
+	}
+	if c.High, err = num("high"); err != nil {
+		return err
+	}
+	if c.Low, err = num("low"); err != nil {
+		return err
+	}
+	if c.Close, err = num("close"); err != nil {
+		return err
+	}
+	c.Volume, err = num("volume")
+	return err
+}
+
 // historyResponse models the JSON response from ticks_history (style:candles).
 type historyResponse struct {
 	ReqID   int      `json:"req_id"`
 	MsgType string   `json:"msg_type"`
 	Candles []Candle `json:"candles"`
-	PipSize int      `json:"pip_size"`
+	PipSize float64  `json:"pip_size"` // the new gateway sends e.g. 3.0
 	Error   *struct {
 		Code    string `json:"code"`
 		Message string `json:"message"`
