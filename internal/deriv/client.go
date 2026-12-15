@@ -626,9 +626,14 @@ func (c *DerivClient) doConnect() error {
 	dialer := websocket.DefaultDialer
 	dialer.HandshakeTimeout = 30 * time.Second
 
-	conn, _, err := dialer.Dial(c.url, http.Header{})
+	conn, resp, err := dialer.Dial(c.url, http.Header{})
 	if err != nil {
-		return NewDerivError(ErrorTypeNetwork, "WebSocket dial failed").
+		// Say why: DNS, TLS, timeout, or an HTTP refusal (e.g. a bad app_id).
+		reason := err.Error()
+		if resp != nil {
+			reason = fmt.Sprintf("%s (HTTP %d %s)", reason, resp.StatusCode, http.StatusText(resp.StatusCode))
+		}
+		return NewDerivError(ErrorTypeNetwork, "WebSocket dial failed: "+reason).
 			WithContext("url", c.url).
 			WithContext("timeout", dialer.HandshakeTimeout).
 			WithUnderlying(err).
