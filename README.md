@@ -202,6 +202,19 @@ docker-compose --profile live up -d
 docker-compose logs -f
 ```
 
+## 🌐 Trade Desk platform
+
+In live mode the bot also publishes to the Trade Desk web platform (the `Trade`
+repo): each new signal (at most one live signal per symbol), every closed
+5-minute candle, the result of each signal (stop, first target or the
+`platform.hold_minutes` limit, net of `platform.cost_pct`), and validation
+progress. Deriv counts as validated after `platform.required_signals` resolved
+signals with a positive average result overall and in both halves.
+
+Set `PLATFORM_INGEST_SECRET` to the Convex deployment's `INGEST_SECRET`
+(`PLATFORM_URL` overrides `platform.url`). Without the secret nothing is
+published. Progress is kept in `platform.state_file` so restarts don't reset it.
+
 ## 🧪 Signal Simulation (`-sim`)
 
 `-sim` replays the bot's Telegram signals as a follower would trade them, and

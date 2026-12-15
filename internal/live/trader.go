@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"okrin-mt5/internal/deriv"
+	"okrin-mt5/internal/platform"
 	"okrin-mt5/internal/risk"
 	"okrin-mt5/internal/strategy"
 	"okrin-mt5/internal/ta"
@@ -58,6 +59,14 @@ type LiveTrader struct {
 
 	// Callbacks for monitoring
 	onError func(error)
+
+	// Optional publisher for the Trade Desk web platform (nil = disabled).
+	publisher *platform.Publisher
+}
+
+// SetPublisher connects the trader to the web platform.
+func (lt *LiveTrader) SetPublisher(p *platform.Publisher) {
+	lt.publisher = p
 }
 
 // NewLiveTrader creates a new live trader instance
@@ -142,6 +151,18 @@ func (lt *LiveTrader) initializeHistoricalData(symbol string) error {
 
 	// Store the last candle
 	lt.lastCandles[symbol] = &candles[len(candles)-1]
+
+	if lt.publisher != nil {
+		pc := make([]platform.Candle, 0, len(candles))
+		for _, c := range candles {
+			// Skip the candle that is still forming.
+			if time.Unix(c.Epoch, 0).Add(time.Duration(lt.config.CandleInterval) * time.Second).After(time.Now()) {
+				continue
+			}
+			pc = append(pc, platform.Candle{T: c.Epoch, O: c.Open, H: c.High, L: c.Low, C: c.Close, V: c.Volume})
+		}
+		lt.publisher.OnHistory(symbol, pc)
+	}
 
 	// Update strategy series reference if it supports SeriesUpdater interface
 	if updater, ok := lt.strategy.(strategy.SeriesUpdater); ok {
@@ -301,6 +322,13 @@ func (lt *LiveTrader) updateCandleData(symbol string) (bool, error) {
 	// Update last candle
 	lt.lastCandles[symbol] = latestCandle
 
+	if lt.publisher != nil {
+		lt.publisher.OnCandle(symbol, platform.Candle{
+			T: latestCandle.Epoch, O: latestCandle.Open, H: latestCandle.High,
+			L: latestCandle.Low, C: latestCandle.Close, V: latestCandle.Volume,
+		})
+	}
+
 	log.Printf("📊 NEW CANDLE %s: Time=%s, OHLC=[%.5f, %.5f, %.5f, %.5f], Vol=%.2f",
 		symbol, ts.Format("15:04:05"), latestCandle.Open, latestCandle.High,
 		latestCandle.Low, latestCandle.Close, latestCandle.Volume)
@@ -361,9 +389,59 @@ func (lt *LiveTrader) processSignals(symbol string) error {
 		return nil // Invalid signal
 	}
 
+	if lt.publisher != nil {
+		lt.publishSignal(symbol, signal, signalIndex, signalStrength, confidence, riskLevel, signalCategory,
+			entryPrice, strategyStopLoss, strategyTP1, strategyTP2)
+	}
+
 	// Send the signal to the telegram bot
 	return lt.sendTelegramSignal(symbol, contractType, signalStrength, confidence, riskLevel, signalCategory,
 		entryPrice, strategyStopLoss, strategyTP1, strategyTP2, riskReward)
+}
+
+// publishSignal sends a signal, with indicator context, to the web platform.
+func (lt *LiveTrader) publishSignal(symbol string, direction, index int, strength, confidence float64,
+	riskLevel, category string, entry, stop, tp1, tp2 float64) {
+	lt.mutex.RLock()
+	series := lt.series[symbol]
+	lt.mutex.RUnlock()
+	candles := series.S.Candles
+	start := len(candles) - 120
+	if start < 0 {
+		start = 0
+	}
+	var h, l, c []float64
+	for _, cd := range candles[start : index+1] {
+		h = append(h, cd.MaxPrice.Float())
+		l = append(l, cd.MinPrice.Float())
+		c = append(c, cd.ClosePrice.Float())
+	}
+	reasoning := ""
+	if dp, ok := lt.strategy.(strategy.DetailedSignalWithSeriesProvider); ok {
+		reasoning = dp.DetailedSignalWithSeries(series.S, index).Reasoning
+	}
+	if entry <= 0 {
+		entry = candles[index].ClosePrice.Float()
+	}
+	published := lt.publisher.OnSignal(platform.SignalInput{
+		Symbol:     symbol,
+		Direction:  direction,
+		CandleOpen: candles[index].Period.Start.Unix(),
+		Entry:      entry,
+		Stop:       stop,
+		Target1:    tp1,
+		Target2:    tp2,
+		Confidence: confidence,
+		Strength:   strength,
+		RiskLevel:  riskLevel,
+		Category:   category,
+		Reasoning:  reasoning,
+		RSI:        platform.RSI(c),
+		ATRPct:     platform.ATRPct(h, l, c),
+	})
+	if published {
+		log.Printf("🌐 Published %s signal for %s to the platform", map[int]string{1: "BUY", -1: "SELL"}[direction], symbol)
+	}
 }
 
 // sendTelegramSignal formats and sends a trade signal to the Telegram bot

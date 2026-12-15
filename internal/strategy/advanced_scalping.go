@@ -4,6 +4,7 @@ package strategy
 import (
 	"fmt"
 	"math"
+	"strings"
 
 	"github.com/sdcoffey/techan"
 )
@@ -685,7 +686,7 @@ func (s *AdvancedScalpingStrategy) GenerateDetailedSignal(index int) DetailedSig
 
 		// Build reasoning string
 		if len(reasoning) > 0 {
-			signal.Reasoning = fmt.Sprintf("Advanced scalping: %v", reasoning)
+			signal.Reasoning = "Advanced scalping: " + strings.Join(reasoning, "; ")
 		} else {
 			signal.Reasoning = "Advanced scalping: Basic signal conditions met"
 		}

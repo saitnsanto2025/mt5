@@ -159,3 +159,15 @@ telegram:
   token: ""
   chat_id: -1003109822744
   # chat_id: 6253473290
+
+# Trade Desk web platform (the Trade repo). Signals, 5-minute candles, outcomes
+# and validation progress are posted to <url>/ingest. Set the secret with the
+# PLATFORM_INGEST_SECRET environment variable (same value as INGEST_SECRET on
+# the Convex deployment). PLATFORM_URL overrides url.
+platform:
+  enabled: true
+  url: "https://hushed-cheetah-898.convex.site"
+  hold_minutes: 240        # trade window shown on the platform and used to score outcomes
+  cost_pct: 0.001          # round-trip cost deducted from every outcome (0.1%)
+  required_signals: 200    # resolved live signals before a pass/fail decision
+  state_file: "trades/platform_state.json"

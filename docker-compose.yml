@@ -39,6 +39,9 @@ services:
       # Persist data outside container (if needed)
       - ./data:/app/data
 
+      # Platform validation progress (signals followed to their outcome)
+      - ./trades:/app/trades
+
     # Logging configuration
     logging:
       driver: "json-file"

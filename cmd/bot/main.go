@@ -13,6 +13,7 @@ import (
 	"okrin-mt5/internal/backtest"
 	"okrin-mt5/internal/deriv"
 	"okrin-mt5/internal/live"
+	"okrin-mt5/internal/platform"
 	"okrin-mt5/internal/risk"
 	"okrin-mt5/internal/strategy"
 	"okrin-mt5/internal/ta"
@@ -155,7 +156,18 @@ type LiveRiskConfig struct {
 
 // AppConfig is the root config struct
 // Add more fields as needed
+// PlatformConfig connects the bot to the Trade Desk web platform.
+type PlatformConfig struct {
+	Enabled         bool    `mapstructure:"enabled"`
+	URL             string  `mapstructure:"url"`
+	HoldMinutes     int     `mapstructure:"hold_minutes"`
+	CostPct         float64 `mapstructure:"cost_pct"`
+	RequiredSignals int     `mapstructure:"required_signals"`
+	StateFile       string  `mapstructure:"state_file"`
+}
+
 type AppConfig struct {
+	Platform         PlatformConfig     `mapstructure:"platform"`
 	Timeframes       []TimeframeConfig  `mapstructure:"timeframes"`
 	Market           MarketConfig       `mapstructure:"market"`
 	Deriv            DerivConfig        `mapstructure:"deriv"`
@@ -653,6 +665,26 @@ func runLiveTrading(client *deriv.DerivClient, cfg AppConfig, telegramBot *teleg
 	// Create live trader
 	liveTrader := live.NewLiveTrader(client, tradingConfig, strat, riskManager, telegramBot)
 
+	// Publish to the Trade Desk platform when configured. The URL can come
+	// from config or PLATFORM_URL; the secret only from PLATFORM_INGEST_SECRET.
+	var publisher *platform.Publisher
+	if cfg.Platform.Enabled {
+		url := firstNonEmpty(os.Getenv("PLATFORM_URL"), cfg.Platform.URL)
+		secret := os.Getenv("PLATFORM_INGEST_SECRET")
+		if pc := platform.New(url, secret); pc != nil {
+			publisher = platform.NewPublisher(pc, platform.TrackerConfig{
+				HoldMinutes:     cfg.Platform.HoldMinutes,
+				CostPct:         cfg.Platform.CostPct,
+				RequiredSignals: cfg.Platform.RequiredSignals,
+				StateFile:       cfg.Platform.StateFile,
+			}, cfg.LiveTrading.CandleInterval)
+			liveTrader.SetPublisher(publisher)
+			fmt.Printf("🌐 Publishing signals to %s\n", url)
+		} else {
+			fmt.Println("⚠️  platform.enabled is true but PLATFORM_URL/PLATFORM_INGEST_SECRET is missing; not publishing")
+		}
+	}
+
 	// Set up monitoring callbacks
 	liveTrader.SetCallbacks(
 		func(err error) {
@@ -682,4 +714,5 @@ func runLiveTrading(client *deriv.DerivClient, cfg AppConfig, telegramBot *teleg
 	<-sigChan
 	fmt.Println("\n🛑 Shutdown signal received...")
 	liveTrader.Stop()
+	publisher.Close()
 }
