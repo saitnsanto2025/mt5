@@ -453,6 +453,9 @@ type DerivClient struct {
 	metrics        *ConnectionMetrics
 	circuitBreaker *CircuitBreaker
 
+	// Serialises candle requests on the shared connection
+	fetchMu sync.Mutex
+
 	// Response time tracking
 	responseTimes []time.Duration
 	responseIndex int
@@ -720,6 +723,10 @@ func (c *DerivClient) authorize() error {
 	// Public endpoints such as ticks_history work without a token, so an
 	// unauthenticated connection is allowed for data-only use (e.g. -sim).
 	if c.token == "" {
+		// Nothing to log in to; mark the connection ready so health checks
+		// don't force a reconnect before every request. (doConnect already
+		// holds c.mutex here.)
+		c.isAuthorized = true
 		return nil
 	}
 	c.reqID++
@@ -936,6 +943,11 @@ func findInString(s, substr string) bool {
 
 // doFetchCandles performs the actual candle fetching.
 func (c *DerivClient) doFetchCandles(symbol string, granularity int, start, end int64) ([]Candle, error) {
+	// One request at a time on the shared connection: concurrent callers
+	// would otherwise read (and drop) each other's responses.
+	c.fetchMu.Lock()
+	defer c.fetchMu.Unlock()
+
 	c.updateActivity() // Track activity
 	requestStart := time.Now()
 	atomic.AddInt64(&c.metrics.TotalRequests, 1)
