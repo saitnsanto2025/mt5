@@ -34,6 +34,9 @@ deriv:
   # Set via the DERIV_TOKEN environment variable (see .env.example)
   token: ""
   app_id: 75856
+  # Deriv's public market-data gateway. The old ws.derivws.com/websockets/v3
+  # address stopped working. Override with DERIV_WS_URL if Deriv moves it.
+  ws_url: "wss://api.derivws.com/trading/v1/options/ws/public"
 
 backtest:
   start: "2024-09-01T00:00:00Z"

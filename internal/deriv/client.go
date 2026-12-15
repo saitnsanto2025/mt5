@@ -413,6 +413,18 @@ type DerivClient struct {
 	responseIndex int
 }
 
+// PublicWSURL is Deriv's current public market-data gateway (no app_id or
+// token needed). The legacy wss://ws.derivws.com/websockets/v3 endpoint no
+// longer accepts connections.
+const PublicWSURL = "wss://api.derivws.com/trading/v1/options/ws/public"
+
+// SetURL changes the WebSocket address used by the next Connect.
+func (c *DerivClient) SetURL(url string) {
+	if url != "" {
+		c.url = url
+	}
+}
+
 // NewClient constructs a new DerivClient.
 //   - token is your Deriv session token.
 //   - appID is your registered app_id.

@@ -134,7 +134,7 @@ func runSim(cfg AppConfig, f SimFlags) {
 				continue
 			}
 			if client == nil {
-				client = deriv.NewClient(cfg.Deriv.Token, cfg.Deriv.AppID)
+				client = newDerivClient(cfg)
 				if err := client.Connect(); err != nil {
 					fail("connecting to Deriv: %v", err)
 				}

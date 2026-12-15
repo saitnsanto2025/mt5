@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -72,6 +73,15 @@ type TimeframeConfig struct {
 type DerivConfig struct {
 	Token string `mapstructure:"token"`
 	AppID int    `mapstructure:"app_id"`
+	WSURL string `mapstructure:"ws_url"`
+}
+
+// newDerivClient builds the client with the configured WebSocket address
+// (DERIV_WS_URL overrides deriv.ws_url; default is Deriv's public gateway).
+func newDerivClient(cfg AppConfig) *deriv.DerivClient {
+	c := deriv.NewClient(cfg.Deriv.Token, cfg.Deriv.AppID)
+	c.SetURL(firstNonEmpty(os.Getenv("DERIV_WS_URL"), firstNonEmpty(cfg.Deriv.WSURL, deriv.PublicWSURL)))
+	return c
 }
 
 // BacktestConfig holds backtesting configuration
@@ -262,8 +272,12 @@ func main() {
 		return
 	}
 
-	if cfg.Deriv.Token == "" {
-		fmt.Fprintln(os.Stderr, "⚠️  DERIV_TOKEN is not set; Deriv API calls will fail")
+	// The bot only reads public prices and never places trades, so no token is
+	// needed. The public gateway rejects login messages, so don't send one.
+	wsURL := firstNonEmpty(os.Getenv("DERIV_WS_URL"), firstNonEmpty(cfg.Deriv.WSURL, deriv.PublicWSURL))
+	if cfg.Deriv.Token != "" && strings.Contains(wsURL, "/ws/public") {
+		fmt.Println("ℹ️  DERIV_TOKEN is ignored: prices come from Deriv's public gateway, which needs no login.")
+		cfg.Deriv.Token = ""
 	}
 
 	fmt.Printf("Loaded config with %d timeframes\n", len(cfg.Timeframes))
@@ -273,7 +287,7 @@ func main() {
 		cfg.BacktestRisk.UseStaticSizing, cfg.BacktestRisk.InitialEquity, cfg.BacktestRisk.BaseStakeAmount)
 
 	// 1. Connect to Deriv API
-	client := deriv.NewClient(cfg.Deriv.Token, cfg.Deriv.AppID)
+	client := newDerivClient(cfg)
 	if err := client.Connect(); err != nil {
 		fmt.Fprintf(os.Stderr, "Error connecting to Deriv: %v\n", err)
 		os.Exit(1)
@@ -348,175 +362,175 @@ func runBacktest(client *deriv.DerivClient, cfg AppConfig, timeframeFilter, outp
 				symbol, startTime.Format(time.RFC3339), endTime.Format(time.RFC3339), timeframe.Granularity)
 
 			candles, err := client.FetchCandles(symbol, timeframe.Granularity, startTime.Unix(), endTime.Unix())
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "Error fetching candles: %v\n", err)
-			continue // Skip this timeframe but continue with others
-		}
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "Error fetching candles: %v\n", err)
+				continue // Skip this timeframe but continue with others
+			}
 
-		if len(candles) == 0 {
-			fmt.Printf("No candles returned for timeframe %s\n", timeframe.Name)
-			continue
-		}
-
-		fmt.Printf("Fetched %d candles\n", len(candles))
-		fmt.Printf("First candle: %s, Last candle: %s\n",
-			time.Unix(candles[0].Epoch, 0).UTC().Format(time.RFC3339),
-			time.Unix(candles[len(candles)-1].Epoch, 0).UTC().Format(time.RFC3339))
-
-		// Convert to techan.TimeSeries
-		candlePeriod := time.Duration(timeframe.Granularity) * time.Second
-		series := ta.NewSeries(candlePeriod)
-		for _, c := range candles {
-			ts := time.Unix(c.Epoch, 0).UTC()
-			series.AddCandle(ts, c.Open, c.High, c.Low, c.Close, c.Volume)
-		}
-
-		// Instantiate risk manager with backtesting parameters
-		baseRisk := risk.Manager{
-			// Core risk limits
-			MaxOpen:         cfg.BacktestRisk.MaxOpen,
-			MaxDDPct:        cfg.BacktestRisk.MaxDDPct,
-			MaxRiskPerTrade: cfg.BacktestRisk.MaxRiskPerTrade,
-			InitialEquity:   cfg.BacktestRisk.InitialEquity,
-			CurrentEquity:   cfg.BacktestRisk.InitialEquity,
-			HighWaterMark:   cfg.BacktestRisk.InitialEquity,
-			MaxConsecLoses:  cfg.BacktestRisk.MaxConsecLoses,
-
-			// Simplified sizing parameters for backtesting
-			BaseStakeAmount:   cfg.BacktestRisk.BaseStakeAmount,
-			BaseStakePercent:  0.0,   // Not used in backtesting
-			UsePercentStake:   false, // Use static sizing for backtesting
-			MinStakeAmount:    cfg.BacktestRisk.BaseStakeAmount,
-			MaxStakeAmount:    cfg.BacktestRisk.BaseStakeAmount,
-			BaseMultiplier:    cfg.BacktestRisk.BaseMultiplier,
-			MinMultiplier:     cfg.BacktestRisk.MinMultiplier,
-			MaxMultiplier:     cfg.BacktestRisk.MaxMultiplier,
-			ConfidenceScaling: 1.0, // No scaling in backtesting
-			RiskScaling:       1.0, // No scaling in backtesting
-
-			// No dynamic risk adjustments in backtesting
-			HighRiskReduction:   1.0, // No reduction
-			MediumRiskReduction: 1.0, // No reduction
-			LowRiskBoost:        1.0, // No boost
-		}
-
-		// Store results for this symbol + timeframe combination
-		timeframeResult := BacktestResult{
-			Symbol:      symbol,
-			Timeframe:   timeframe.Name,
-			Granularity: timeframe.Granularity,
-			Results:     make(map[string]backtest.BacktestResult),
-		}
-
-		// Filter out unprofitable strategies based on timeframe
-		var filteredStrategies []StrategyConfig
-		for _, sc := range timeframe.Strategies {
-			// Remove rsi_divergence for all timeframes (no trades)
-			if sc.Type == "rsi_divergence" {
+			if len(candles) == 0 {
+				fmt.Printf("No candles returned for timeframe %s\n", timeframe.Name)
 				continue
 			}
 
-			// For 5min timeframe, remove macross and multi_signal (unprofitable)
-			if timeframe.Name == "5min" && (sc.Type == "macross" || sc.Type == "multi_signal") {
-				continue
+			fmt.Printf("Fetched %d candles\n", len(candles))
+			fmt.Printf("First candle: %s, Last candle: %s\n",
+				time.Unix(candles[0].Epoch, 0).UTC().Format(time.RFC3339),
+				time.Unix(candles[len(candles)-1].Epoch, 0).UTC().Format(time.RFC3339))
+
+			// Convert to techan.TimeSeries
+			candlePeriod := time.Duration(timeframe.Granularity) * time.Second
+			series := ta.NewSeries(candlePeriod)
+			for _, c := range candles {
+				ts := time.Unix(c.Epoch, 0).UTC()
+				series.AddCandle(ts, c.Open, c.High, c.Low, c.Close, c.Volume)
 			}
 
-			filteredStrategies = append(filteredStrategies, sc)
-		}
+			// Instantiate risk manager with backtesting parameters
+			baseRisk := risk.Manager{
+				// Core risk limits
+				MaxOpen:         cfg.BacktestRisk.MaxOpen,
+				MaxDDPct:        cfg.BacktestRisk.MaxDDPct,
+				MaxRiskPerTrade: cfg.BacktestRisk.MaxRiskPerTrade,
+				InitialEquity:   cfg.BacktestRisk.InitialEquity,
+				CurrentEquity:   cfg.BacktestRisk.InitialEquity,
+				HighWaterMark:   cfg.BacktestRisk.InitialEquity,
+				MaxConsecLoses:  cfg.BacktestRisk.MaxConsecLoses,
 
-		// Test each profitable strategy in this timeframe
-		for _, sc := range filteredStrategies {
-			// Instantiate the appropriate strategy
-			var strat strategy.Strategy
-			name := sc.Type
+				// Simplified sizing parameters for backtesting
+				BaseStakeAmount:   cfg.BacktestRisk.BaseStakeAmount,
+				BaseStakePercent:  0.0,   // Not used in backtesting
+				UsePercentStake:   false, // Use static sizing for backtesting
+				MinStakeAmount:    cfg.BacktestRisk.BaseStakeAmount,
+				MaxStakeAmount:    cfg.BacktestRisk.BaseStakeAmount,
+				BaseMultiplier:    cfg.BacktestRisk.BaseMultiplier,
+				MinMultiplier:     cfg.BacktestRisk.MinMultiplier,
+				MaxMultiplier:     cfg.BacktestRisk.MaxMultiplier,
+				ConfidenceScaling: 1.0, // No scaling in backtesting
+				RiskScaling:       1.0, // No scaling in backtesting
 
-			switch sc.Type {
-			case "advanced_scalping":
-				// Use configured parameters or defaults
-				rsiPeriod := 14
-				bbPeriod := 20
-				bbStdDev := 2.0
-				volumeSMAPeriod := 20
-				supportResistancePeriod := 50
+				// No dynamic risk adjustments in backtesting
+				HighRiskReduction:   1.0, // No reduction
+				MediumRiskReduction: 1.0, // No reduction
+				LowRiskBoost:        1.0, // No boost
+			}
 
-				if sc.RSIPeriod > 0 {
-					rsiPeriod = sc.RSIPeriod
-				}
-				if sc.BBPeriod > 0 {
-					bbPeriod = sc.BBPeriod
-				}
-				if sc.BBStdDev > 0 {
-					bbStdDev = sc.BBStdDev
-				}
-				if sc.VolumeSMAPeriod > 0 {
-					volumeSMAPeriod = sc.VolumeSMAPeriod
-				}
-				if sc.SupportResistancePeriod > 0 {
-					supportResistancePeriod = sc.SupportResistancePeriod
-				}
+			// Store results for this symbol + timeframe combination
+			timeframeResult := BacktestResult{
+				Symbol:      symbol,
+				Timeframe:   timeframe.Name,
+				Granularity: timeframe.Granularity,
+				Results:     make(map[string]backtest.BacktestResult),
+			}
 
-				strat, err = strategy.NewAdvancedScalpingStrategyWithConfig(
-					series.S,
-					rsiPeriod,
-					bbPeriod,
-					bbStdDev,
-					volumeSMAPeriod,
-					supportResistancePeriod,
-				)
-				if err != nil {
-					fmt.Fprintf(os.Stderr, "Error initializing Advanced Scalping strategy for %s on %s: %v\n", name, timeframe.Name, err)
+			// Filter out unprofitable strategies based on timeframe
+			var filteredStrategies []StrategyConfig
+			for _, sc := range timeframe.Strategies {
+				// Remove rsi_divergence for all timeframes (no trades)
+				if sc.Type == "rsi_divergence" {
 					continue
 				}
-				fmt.Printf("Advanced Scalping configured for %s: RSI=%d, BB=%d/%.1f, Vol=%d, SR=%d\n",
-					timeframe.Name, rsiPeriod, bbPeriod, bbStdDev, volumeSMAPeriod, supportResistancePeriod)
-			default:
-				fmt.Fprintf(os.Stderr, "Unknown strategy type: %s\n", sc.Type)
-				continue
+
+				// For 5min timeframe, remove macross and multi_signal (unprofitable)
+				if timeframe.Name == "5min" && (sc.Type == "macross" || sc.Type == "multi_signal") {
+					continue
+				}
+
+				filteredStrategies = append(filteredStrategies, sc)
 			}
 
-			// Duplicate risk manager for each strategy
-			rm := baseRisk
+			// Test each profitable strategy in this timeframe
+			for _, sc := range filteredStrategies {
+				// Instantiate the appropriate strategy
+				var strat strategy.Strategy
+				name := sc.Type
 
-			// Run backtest
-			bt := backtest.Backtester{
-				Strategy:    strat,
-				Series:      series.S,
-				RiskManager: &rm,
+				switch sc.Type {
+				case "advanced_scalping":
+					// Use configured parameters or defaults
+					rsiPeriod := 14
+					bbPeriod := 20
+					bbStdDev := 2.0
+					volumeSMAPeriod := 20
+					supportResistancePeriod := 50
+
+					if sc.RSIPeriod > 0 {
+						rsiPeriod = sc.RSIPeriod
+					}
+					if sc.BBPeriod > 0 {
+						bbPeriod = sc.BBPeriod
+					}
+					if sc.BBStdDev > 0 {
+						bbStdDev = sc.BBStdDev
+					}
+					if sc.VolumeSMAPeriod > 0 {
+						volumeSMAPeriod = sc.VolumeSMAPeriod
+					}
+					if sc.SupportResistancePeriod > 0 {
+						supportResistancePeriod = sc.SupportResistancePeriod
+					}
+
+					strat, err = strategy.NewAdvancedScalpingStrategyWithConfig(
+						series.S,
+						rsiPeriod,
+						bbPeriod,
+						bbStdDev,
+						volumeSMAPeriod,
+						supportResistancePeriod,
+					)
+					if err != nil {
+						fmt.Fprintf(os.Stderr, "Error initializing Advanced Scalping strategy for %s on %s: %v\n", name, timeframe.Name, err)
+						continue
+					}
+					fmt.Printf("Advanced Scalping configured for %s: RSI=%d, BB=%d/%.1f, Vol=%d, SR=%d\n",
+						timeframe.Name, rsiPeriod, bbPeriod, bbStdDev, volumeSMAPeriod, supportResistancePeriod)
+				default:
+					fmt.Fprintf(os.Stderr, "Unknown strategy type: %s\n", sc.Type)
+					continue
+				}
+
+				// Duplicate risk manager for each strategy
+				rm := baseRisk
+
+				// Run backtest
+				bt := backtest.Backtester{
+					Strategy:    strat,
+					Series:      series.S,
+					RiskManager: &rm,
+				}
+
+				res := bt.Run()
+
+				// Store results for this strategy
+				timeframeResult.Results[name] = res
+
+				// Print results
+				fmt.Printf("\n=== Symbol: %s | Strategy: %s ===\n", symbol, name)
+				fmt.Printf("Total Trades: %d\n", res.TotalTrades)
+				fmt.Printf("Winning Trades: %d\n", res.WinningTrades)
+				fmt.Printf("Losing Trades: %d\n", res.LosingTrades)
+				fmt.Printf("Win Rate: %.2f%%\n", res.WinRate*100)
+				fmt.Printf("Total Profit: %.2f\n", res.TotalProfit)
+				fmt.Printf("Final Balance: %.2f\n", res.FinalBalance)
+				fmt.Printf("Max Drawdown: %.2f\n", res.MaxDrawdown)
+				fmt.Printf("Best Trade: %.2f\n", res.BestTrade)
+				fmt.Printf("Worst Trade: %.2f\n", res.WorstTrade)
+
+				// Create logs directory if it doesn't exist
+				logDir := filepath.Join("logs", symbol, timeframe.Name)
+				if err := os.MkdirAll(logDir, 0755); err != nil {
+					fmt.Printf("Error creating log directory: %v\n", err)
+					continue
+				}
+
+				// Export trade history to symbol + timeframe-specific JSON
+				logPath := filepath.Join(logDir, fmt.Sprintf("%s_trades.json", name))
+				if err := res.ExportTradeHistory(logPath); err != nil {
+					fmt.Printf("Error exporting trade history: %v\n", err)
+				}
 			}
 
-			res := bt.Run()
-
-			// Store results for this strategy
-			timeframeResult.Results[name] = res
-
-			// Print results
-			fmt.Printf("\n=== Symbol: %s | Strategy: %s ===\n", symbol, name)
-			fmt.Printf("Total Trades: %d\n", res.TotalTrades)
-			fmt.Printf("Winning Trades: %d\n", res.WinningTrades)
-			fmt.Printf("Losing Trades: %d\n", res.LosingTrades)
-			fmt.Printf("Win Rate: %.2f%%\n", res.WinRate*100)
-			fmt.Printf("Total Profit: %.2f\n", res.TotalProfit)
-			fmt.Printf("Final Balance: %.2f\n", res.FinalBalance)
-			fmt.Printf("Max Drawdown: %.2f\n", res.MaxDrawdown)
-			fmt.Printf("Best Trade: %.2f\n", res.BestTrade)
-			fmt.Printf("Worst Trade: %.2f\n", res.WorstTrade)
-
-			// Create logs directory if it doesn't exist
-			logDir := filepath.Join("logs", symbol, timeframe.Name)
-			if err := os.MkdirAll(logDir, 0755); err != nil {
-				fmt.Printf("Error creating log directory: %v\n", err)
-				continue
-			}
-
-			// Export trade history to symbol + timeframe-specific JSON
-			logPath := filepath.Join(logDir, fmt.Sprintf("%s_trades.json", name))
-			if err := res.ExportTradeHistory(logPath); err != nil {
-				fmt.Printf("Error exporting trade history: %v\n", err)
-			}
-		}
-
-		// Add this symbol + timeframe's results to the full set
-		allResults = append(allResults, timeframeResult)
+			// Add this symbol + timeframe's results to the full set
+			allResults = append(allResults, timeframeResult)
 		}
 	}
 
